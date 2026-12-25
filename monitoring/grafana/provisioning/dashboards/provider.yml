@@ -1,0 +1,21 @@
+apiVersion: 1
+
+providers:
+
+  - name: AgentShield
+
+    orgId: 1
+
+    folder: AgentShield Security
+
+    type: file
+
+    disableDeletion: true
+
+    editable: false
+
+    updateIntervalSeconds: 30
+
+    options:
+
+      path: /var/lib/grafana/agentshield-dashboards

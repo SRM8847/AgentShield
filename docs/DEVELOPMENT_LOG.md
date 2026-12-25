@@ -765,3 +765,31 @@ Agent-only CLI events remain available through
 audit logs rather than the gateway metrics.
 
 Added nine automated metrics tests.
+
+## Phase 14B - Monitoring Infrastructure
+
+Deployed Prometheus and Grafana as a separate
+Docker Compose project.
+
+Pinned monitoring container images by immutable
+digest and configured resource limits appropriate
+for the local WSL development environment.
+
+Prometheus scrapes the AgentShield gateway every
+15 seconds.
+
+Grafana's Prometheus data source is provisioned
+through version-controlled configuration.
+
+Monitoring services use host networking with
+explicit loopback-only HTTP bindings.
+
+The Grafana administrator credential is stored
+outside the source repository with restricted
+file permissions.
+
+Host networking is a local development trade-off
+and provides less network isolation than separate
+container networks.
+
+No AWS infrastructure was provisioned.

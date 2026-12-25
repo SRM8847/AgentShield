@@ -233,3 +233,35 @@ to allow the monitoring stack to be recreated.
 
 No additional Docker resources were provisioned
 during this phase.
+
+## Phase 14B - Monitoring Infrastructure
+
+| Resource | Location or name |
+|---|---|
+| Monitoring Compose project | agentshield-monitoring |
+| Compose configuration | compose.monitoring.yaml |
+| Prometheus container | agentshield-prometheus |
+| Grafana container | agentshield-grafana |
+| Prometheus image | Pinned digest in compose.monitoring.yaml |
+| Grafana image | Pinned digest in compose.monitoring.yaml |
+| Prometheus volume | agentshield_prometheus_data |
+| Grafana volume | agentshield_grafana_data |
+| Grafana environment file | ~/.config/agentshield/grafana.env |
+| Prometheus port | 127.0.0.1:9090 |
+| Grafana port | 127.0.0.1:3000 |
+
+The monitoring stack can be stopped independently
+of the core application services.
+
+At final cleanup, export required dashboards and
+monitoring evidence before removing the monitoring
+containers and their named volumes.
+
+Preserve the Compose file and provisioning
+configuration in the Git repository.
+
+Delete the external Grafana credential file only
+after the monitoring environment is no longer needed.
+
+Remove monitoring images only after confirming that
+no other projects depend on them.
