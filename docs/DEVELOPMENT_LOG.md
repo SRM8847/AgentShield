@@ -1185,3 +1185,33 @@ Raw scanner reports remain outside version control
 pending review and sanitization.
 
 No production dependencies were added for scanning.
+
+### Python Dependency Vulnerability Remediation
+
+The initial dependency security scan reported twelve
+advisory entries affecting pip version 25.0.1.
+
+Review identified six unique advisory IDs associated
+with the same installed package version.
+
+Updated the Dockerfile to upgrade pip in both the
+base Python environment and application virtual
+environment before application dependency installation.
+
+The upgrade uses an explicitly pinned pip version.
+
+Updated the scanner aggregation logic to distinguish
+raw advisory entries from unique package-advisory
+findings.
+
+The vulnerability findings were remediated through
+dependency version changes rather than scanner
+suppression or vulnerability ignore rules.
+
+The patched application image was rescanned and
+subjected to offline regression and PostgreSQL
+integration testing before updating the development
+gateway.
+
+Low-severity static analysis findings remain
+available for review.

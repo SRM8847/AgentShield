@@ -32,6 +32,12 @@ RUN groupadd --gid 1000 agentshield \
 
 RUN python -m venv /opt/venv
 
+# Remediate the vulnerable pip version in both
+# Python environments before installing dependencies.
+
+RUN /usr/local/bin/python -m pip install --no-cache-dir --upgrade "pip==26.3.1" \
+    && /opt/venv/bin/python -m pip install --no-cache-dir --upgrade "pip==26.3.1"
+
 COPY requirements.lock.txt /opt/agentshield/requirements.lock.txt
 
 # Install the locked dependencies without

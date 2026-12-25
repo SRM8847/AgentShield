@@ -149,6 +149,35 @@ def normalize_name(name):
     return name.lower().replace("_", "-").replace(".", "-")
 
 
+raw_vulnerability_count = len(vulnerabilities)
+
+unique_vulnerabilities = {}
+
+for finding in vulnerabilities:
+
+    key = (
+        normalize_name(finding["package"]),
+        finding["version"],
+        finding["id"],
+    )
+
+    if key not in unique_vulnerabilities:
+
+        unique_vulnerabilities[key] = finding.copy()
+
+    else:
+
+        previous = unique_vulnerabilities[key]
+
+        previous["fix_versions"] = sorted(
+            set(previous["fix_versions"])
+            | set(finding["fix_versions"])
+        )
+
+vulnerabilities = list(
+    unique_vulnerabilities.values()
+)
+
 expected_unavailable_packages = {
     "en-core-web-sm",
 }
@@ -203,6 +232,7 @@ summary = {
     },
     "pip_audit": {
         "dependencies_reported": len(dependencies),
+        "raw_vulnerability_entries": raw_vulnerability_count,
         "vulnerable_package_findings": len(vulnerabilities),
         "vulnerabilities": vulnerabilities,
         "skipped_dependencies": skipped,
