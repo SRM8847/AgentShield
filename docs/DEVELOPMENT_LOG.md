@@ -1315,3 +1315,22 @@ during this phase.
 
 Live AWS infrastructure deployment and testing
 remain outside the completed local evaluation.
+
+## Phase 19 - AI Security Framework Mapping
+
+Mapped implemented security controls against
+OWASP LLM Applications 2026, OWASP Agentic
+Applications 2026 and selected MITRE ATLAS
+techniques.
+
+Distinguished substantial, partial and limited
+control coverage from functionality that is
+outside the project scope.
+
+Documented remaining architectural limitations
+without claiming formal compliance.
+
+Reviewed the generated CycloneDX software bill
+of materials for preservation as release evidence.
+
+No new runtime dependencies were required.

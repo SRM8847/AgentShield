@@ -108,6 +108,7 @@ Measured results are available in
 
 - [Architecture](docs/ARCHITECTURE.md)
 - [Threat Model](docs/THREAT_MODEL.md)
+- [AI Security Framework Mapping](docs/SECURITY_MAPPING.md)
 - [Configuration](docs/CONFIGURATION.md)
 - [Evaluation Results](docs/EVALUATION.md)
 - [Development Log](docs/DEVELOPMENT_LOG.md)
