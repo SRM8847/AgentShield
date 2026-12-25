@@ -265,3 +265,27 @@ after the monitoring environment is no longer needed.
 
 Remove monitoring images only after confirming that
 no other projects depend on them.
+
+## Phase 15B - Application Container Image
+
+| Resource | Location or name |
+|---|---|
+| Application image | agentshield-app:dev |
+| Python base image | Digest recorded in Dockerfile |
+| Docker build cache | Generated during application build |
+| Dockerfile | Dockerfile |
+| Offline image smoke test | scripts/smoke_container.sh |
+
+Temporary smoke-test containers are automatically
+removed after execution.
+
+At final cleanup, remove the application image
+and unused Python base image only after checking
+that no other projects depend on them.
+
+Review Docker build cache usage before pruning.
+Avoid indiscriminately deleting unrelated images,
+containers or volumes.
+
+Preserve the Dockerfile, dependency manifests and
+smoke-test script in the Git repository.

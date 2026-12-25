@@ -847,3 +847,31 @@ Added eight automated configuration tests.
 
 The existing host-based application and monitoring
 infrastructure remain available during migration.
+
+## Phase 15B - Application Container Image
+
+Created a shared Python application image for the
+AgentShield gateway and AI agent.
+
+Pinned the Python 3.12 slim base image by immutable
+digest and used the existing dependency lock file.
+
+Dependency installation rejects source distributions
+and avoids unrecorded dependency resolution.
+
+The required spaCy language model is verified during
+the image build.
+
+Configured a non-root runtime identity and protected
+application source permissions.
+
+Credentials remain outside the build context and
+application image.
+
+Added an offline container smoke test covering
+non-root execution, filesystem restrictions, NLP
+model availability, DLP, authentication and metrics.
+
+The dependency lock and base image digest improve
+reproducibility, but the lock file does not contain
+cryptographic hashes for every installed package.
