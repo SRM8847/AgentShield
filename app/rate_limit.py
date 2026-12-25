@@ -5,7 +5,7 @@ from collections import deque
 from dataclasses import dataclass
 from threading import Lock
 
-from fastapi import Depends, HTTPException
+from fastapi import Depends, HTTPException, Request
 
 from app.auth import Principal, require_principal
 
@@ -114,8 +114,13 @@ limiter = SlidingWindowLimiter()
 def rate_limited(bucket: str):
 
     def dependency(
+        request: Request,
         principal: Principal = Depends(require_principal)
     ):
+
+        request.state.audit_subject = principal.subject
+
+        request.state.audit_role = principal.role
 
         retry_after = limiter.check(
             principal.subject,

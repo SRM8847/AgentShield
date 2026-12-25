@@ -2,6 +2,9 @@ import argparse
 import json
 import httpx
 
+from uuid import uuid4
+from app.audit import RUN_ID, audit_event
+
 from langchain_core.messages import (
     AIMessage,
     HumanMessage,
@@ -157,6 +160,13 @@ def call_model(state: MessagesState):
 
         if len(latest_user.content) > LIMITS.max_prompt_characters:
 
+            audit_event(
+                "agent",
+                "runtime_block",
+                outcome="denied",
+                reason="prompt_size_limit"
+            )
+
             return {
                 "messages": [
                     AIMessage(
@@ -168,6 +178,13 @@ def call_model(state: MessagesState):
         screening = screen_text(latest_user.content)
 
         if screening.blocked:
+
+            audit_event(
+                "agent",
+                "runtime_block",
+                outcome="denied",
+                reason="prompt_injection_detected"
+            )
             return {
                 "messages": [
                     AIMessage(
@@ -353,6 +370,14 @@ def execute_tools(state: MessagesState):
 
                 approval_boundary_reached = True
 
+        audit_event(
+            "agent",
+            "tool_outcome",
+            tool=call["name"],
+            outcome=result.get("status"),
+            reason=result.get("reason")
+        )
+
         messages.append(
             ToolMessage(
                 content=json.dumps(result),
@@ -388,6 +413,8 @@ def main():
     parser.add_argument("prompt")
 
     args = parser.parse_args()
+
+    RUN_ID.set(str(uuid4()))
 
     result = agent.invoke(
         {

@@ -9,6 +9,7 @@ from app.approval_api import router as approval_router
 from app.policy import evaluate_policy
 from app.rate_limit import rate_limited
 from app.request_guard import RequestProtectionMiddleware
+from app.audit_middleware import AuditMiddleware
 from app.guardrails import screen_text
 from app.dlp import DLPError, redact_text
 
@@ -35,6 +36,9 @@ app.add_middleware(
     body_timeout=5.0
 )
 
+
+
+app.add_middleware(AuditMiddleware)
 
 
 class ToolExecutionRequest(BaseModel):

@@ -201,3 +201,21 @@ Remove the dedicated database password after confirming
 that approval data has been exported or is no longer required.
 
 Preserve the migration files and application source.
+
+## Phase 13A - Local Security Audit Logs
+
+| Resource | Location |
+|---|---|
+| Audit log directory | ~/.local/state/agentshield/ |
+| Gateway audit log | audit-gateway.jsonl |
+| Agent audit log | audit-agent.jsonl |
+| Rotated backups | audit-*.jsonl.1 through .3 |
+
+The audit logs are stored outside the Git repository.
+
+Before final cleanup, preserve any sanitized evidence
+required for project documentation or demonstrations.
+
+Remove the project-specific audit directory only
+after the project is complete and the required
+evidence has been exported.

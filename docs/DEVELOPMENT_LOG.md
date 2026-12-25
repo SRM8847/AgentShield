@@ -678,3 +678,33 @@ It does not prevent equivalent requests from
 independent clients or later user turns.
 
 Added 11 automated duplicate protection tests.
+
+## Phase 13A - Structured Security Audit Logging
+
+Introduced structured JSONL audit logging for the
+gateway and agent components.
+
+Audit records contain allowlisted fields rather than
+raw prompts, tool arguments or document contents.
+
+The gateway generates a unique request correlation
+identifier for each HTTP request.
+
+Authenticated identities are recorded after JWT
+verification. Unauthenticated requests do not receive
+a verified identity.
+
+Runtime telemetry captures duplicate operations,
+blocked prompts and tool outcomes.
+
+Audit files use restricted permissions and local
+rotation to limit disk consumption.
+
+Logging is best-effort in this implementation.
+Failure to write an audit event does not authorize
+an otherwise prohibited operation.
+
+Local logs are not tamper-proof, and file rotation
+assumes controlled single-writer behavior.
+
+Added ten automated audit logging tests.
