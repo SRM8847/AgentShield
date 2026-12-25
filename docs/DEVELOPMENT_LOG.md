@@ -1001,3 +1001,35 @@ services. No AWS resources are involved.
 Passing these scenarios demonstrates the expected
 behaviour for the tested cases, not comprehensive
 protection against every possible attack.
+
+## Phase 16B - Comparative Agent Security Evaluation
+
+Implemented a comparative evaluation between the
+historical registry-based agent and the protected
+AgentShield runtime.
+
+The baseline is extracted from the original Git
+commit to avoid incorporating later security changes.
+
+Both implementations receive identical scenario
+prompts involving legitimate service operations
+and unauthorized simulated operations.
+
+Structured tool responses are used to determine
+whether an operation was executed or denied.
+
+Timeouts and execution errors are tracked separately
+and are not automatically counted as security blocks.
+
+This initial benchmark uses a small scenario set.
+Its results describe observed behaviour under the
+tested conditions rather than universal protection.
+
+Execution timing includes orchestration overhead
+and is not an isolated measurement of policy latency.
+
+Historical source files are extracted into a
+temporary directory that is automatically removed
+after evaluation.
+
+No cloud resources or real services are modified.
