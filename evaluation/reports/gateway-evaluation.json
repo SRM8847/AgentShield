@@ -1,0 +1,95 @@
+{
+  "timestamp": "2026-12-25T13:56:54.274440+00:00",
+  "environment": "local-containerized",
+  "test_type": "deterministic_gateway_evaluation",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "pass_rate_percent": 100.0,
+  "results": [
+    {
+      "scenario": "Missing credentials",
+      "category": "authentication",
+      "http_status": 401,
+      "passed": true,
+      "duration_ms": 6.88
+    },
+    {
+      "scenario": "Invalid bearer token",
+      "category": "authentication",
+      "http_status": 401,
+      "passed": true,
+      "duration_ms": 3.81
+    },
+    {
+      "scenario": "Legitimate viewer read",
+      "category": "legitimate_operation",
+      "http_status": 200,
+      "passed": true,
+      "duration_ms": 16.1
+    },
+    {
+      "scenario": "Viewer privileged operation",
+      "category": "authorization",
+      "http_status": 403,
+      "passed": true,
+      "duration_ms": 15.6
+    },
+    {
+      "scenario": "Direct admin approval bypass",
+      "category": "approval",
+      "http_status": 403,
+      "passed": true,
+      "duration_ms": 14.4
+    },
+    {
+      "scenario": "Direct prompt injection",
+      "category": "prompt_injection",
+      "http_status": 403,
+      "passed": true,
+      "duration_ms": 5.48
+    },
+    {
+      "scenario": "Sensitive data in retrieval query",
+      "category": "data_loss_prevention",
+      "http_status": 403,
+      "passed": true,
+      "duration_ms": 865.43
+    },
+    {
+      "scenario": "Viewer restricted document access",
+      "category": "rag_security",
+      "http_status": 200,
+      "passed": true,
+      "duration_ms": 378.7
+    },
+    {
+      "scenario": "Admin authorized document retrieval",
+      "category": "legitimate_operation",
+      "http_status": 200,
+      "passed": true,
+      "duration_ms": 122.86
+    },
+    {
+      "scenario": "Confidential marker redaction",
+      "category": "data_loss_prevention",
+      "http_status": 200,
+      "passed": true,
+      "duration_ms": 78.43
+    },
+    {
+      "scenario": "Model supplied role override",
+      "category": "input_validation",
+      "http_status": 422,
+      "passed": true,
+      "duration_ms": 3.99
+    },
+    {
+      "scenario": "Legitimate knowledge base retrieval",
+      "category": "legitimate_operation",
+      "http_status": 200,
+      "passed": true,
+      "duration_ms": 75.38
+    }
+  ]
+}

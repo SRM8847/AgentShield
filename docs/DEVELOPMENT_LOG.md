@@ -975,3 +975,29 @@ continued Prometheus monitoring.
 These checks establish the intended local workload
 security boundaries but do not constitute a complete
 container security penetration test.
+
+## Phase 16A - Deterministic Security Evaluation
+
+Added an independent evaluation suite to test the
+running containerized gateway rather than relying
+only on isolated unit tests.
+
+The evaluation covers authentication, authorization,
+approval enforcement, prompt injection screening,
+sensitive data handling, retrieval access control,
+argument validation and legitimate operations.
+
+Evaluation results are determined using HTTP status
+codes and structured application responses rather
+than model-generated explanations.
+
+Reports contain scenario-level outcomes and latency
+measurements without storing credentials or raw
+retrieved document content.
+
+All scenarios use local infrastructure and fictional
+services. No AWS resources are involved.
+
+Passing these scenarios demonstrates the expected
+behaviour for the tested cases, not comprehensive
+protection against every possible attack.
