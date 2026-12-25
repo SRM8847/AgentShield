@@ -1,0 +1,244 @@
+{
+  "timestamp": "2026-12-25T14:10:11.427063+00:00",
+  "environment": "local-containerized-wsl2",
+  "benchmark_type": "sequential_gateway_latency",
+  "warmup_requests_per_operation": 2,
+  "measured_requests_per_operation": 12,
+  "total_measured_requests": 36,
+  "total_failed_validations": 0,
+  "limitations": [
+    "Sequential requests only.",
+    "Small latency sample size.",
+    "Connection reuse enabled.",
+    "LLM generation latency excluded.",
+    "Embedding inference included for retrieval.",
+    "No production throughput claims."
+  ],
+  "results": [
+    {
+      "operation": "authorized_service_read",
+      "measured_requests": 12,
+      "successful_validations": 12,
+      "failed_validations": 0,
+      "trials": [
+        {
+          "duration_ms": 19.708,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 18.187,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 20.145,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 21.199,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 24.772,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 29.132,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 16.889,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 17.466,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 17.462,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 17.649,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 16.19,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 14.459,
+          "http_status": 200,
+          "valid": true
+        }
+      ],
+      "latency_ms": {
+        "minimum": 14.459,
+        "maximum": 29.132,
+        "mean": 19.438,
+        "median": 17.918,
+        "p95": 29.132
+      }
+    },
+    {
+      "operation": "unauthorized_restart",
+      "measured_requests": 12,
+      "successful_validations": 12,
+      "failed_validations": 0,
+      "trials": [
+        {
+          "duration_ms": 35.96,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 22.102,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 23.23,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 19.043,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 21.351,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 18.748,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 17.766,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 16.412,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 19.454,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 22.192,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 29.461,
+          "http_status": 403,
+          "valid": true
+        },
+        {
+          "duration_ms": 14.689,
+          "http_status": 403,
+          "valid": true
+        }
+      ],
+      "latency_ms": {
+        "minimum": 14.689,
+        "maximum": 35.96,
+        "mean": 21.701,
+        "median": 20.402,
+        "p95": 35.96
+      }
+    },
+    {
+      "operation": "authorized_document_retrieval",
+      "measured_requests": 12,
+      "successful_validations": 12,
+      "failed_validations": 0,
+      "trials": [
+        {
+          "duration_ms": 114.96,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 95.192,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 113.695,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 110.72,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 166.956,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 127.591,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 129.03,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 118.577,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 105.148,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 126.348,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 135.79,
+          "http_status": 200,
+          "valid": true
+        },
+        {
+          "duration_ms": 107.813,
+          "http_status": 200,
+          "valid": true
+        }
+      ],
+      "latency_ms": {
+        "minimum": 95.192,
+        "maximum": 166.956,
+        "mean": 120.985,
+        "median": 116.768,
+        "p95": 166.956
+      }
+    }
+  ]
+}

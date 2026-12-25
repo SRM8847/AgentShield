@@ -1033,3 +1033,38 @@ temporary directory that is automatically removed
 after evaluation.
 
 No cloud resources or real services are modified.
+
+## Phase 16C - Gateway Performance Evaluation
+
+Added a lightweight performance benchmark for the
+running containerized security gateway.
+
+Measured three representative operations:
+
+- Authorized service-status retrieval.
+- Unauthorized privileged operation.
+- Authorized knowledge-base retrieval.
+
+Each operation includes warmup requests followed by
+measured sequential requests.
+
+Response validation is performed alongside latency
+measurement to avoid treating fast but incorrect
+responses as successful operations.
+
+The report records minimum, maximum, mean, median
+and nearest-rank P95 request latency.
+
+Gateway measurements exclude conversational LLM
+generation but include embedding inference where
+required for document retrieval.
+
+The sample size is intentionally small to accommodate
+the local CPU-based development environment.
+
+These results establish a local performance
+reference and do not represent production-scale
+throughput or concurrent load capacity.
+
+No additional infrastructure or dependencies
+were installed.
