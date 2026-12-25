@@ -52,3 +52,52 @@ module "observability" {
   name_prefix       = "${var.project_name}-${var.environment}"
   retention_in_days = 30
 }
+
+module "endpoints" {
+  source = "./modules/endpoints"
+
+  name_prefix = "${var.project_name}-${var.environment}"
+  aws_region  = var.aws_region
+
+  vpc_id = module.networking.vpc_id
+
+  subnet_ids     = module.networking.application_subnet_ids
+  route_table_id = module.networking.application_route_table_id
+
+  endpoint_security_group_id = module.networking.security_group_ids["endpoints"]
+
+  workload_security_group_ids = {
+    agent   = module.networking.security_group_ids["agent"]
+    gateway = module.networking.security_group_ids["gateway"]
+  }
+
+  enable_bedrock = var.enable_bedrock_permissions
+}
+
+module "ecs" {
+  source = "./modules/ecs"
+
+  name_prefix = "${var.project_name}-${var.environment}"
+  aws_region  = var.aws_region
+
+  vpc_id = module.networking.vpc_id
+
+  application_subnet_ids = module.networking.application_subnet_ids
+  security_group_ids     = module.networking.security_group_ids
+
+  repository_url = module.ecr.repository_url
+
+  task_role_arns      = module.iam.task_role_arns
+  execution_role_arns = module.iam.execution_role_arns
+
+  log_group_names = module.observability.log_group_names
+
+  database_address = module.rds.database_address
+  database_port    = module.rds.database_port
+
+  secret_arns = module.secrets.secret_arns
+
+  depends_on = [
+    module.endpoints
+  ]
+}

@@ -57,3 +57,18 @@ output "observability_configuration" {
   description = "CloudWatch retention settings."
   value       = module.observability.security_configuration
 }
+
+output "endpoint_security_configuration" {
+  description = "Private connectivity configuration."
+  value       = module.endpoints.security_configuration
+}
+
+output "ecs_security_configuration" {
+  description = "Staged compute configuration."
+  value       = module.ecs.security_configuration
+}
+
+output "ecs_cluster_name" {
+  description = "Proposed ECS cluster."
+  value       = module.ecs.cluster_name
+}

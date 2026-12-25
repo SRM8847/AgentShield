@@ -2,7 +2,11 @@
 
 ## Status
 
-Design and IAM policy templates only.
+Design, IAM policy templates and modular Terraform infrastructure implemented.
+
+Terraform configuration validation and 29 mocked infrastructure tests passed.
+
+See [Terraform Infrastructure](../infrastructure/aws/terraform/README.md) for module details, validation instructions and deployment limitations.
 
 No AWS resources have been provisioned.
 No live AWS integration has been tested.

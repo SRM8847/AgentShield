@@ -64,3 +64,19 @@ is part of this phase.
 
 See docs/AWS_ARCHITECTURE.md for the complete
 proposed architecture.
+
+
+## Terraform Infrastructure
+
+The terraform directory contains eight reusable
+infrastructure modules covering networking, IAM,
+ECR, RDS, secrets, observability, private service
+endpoints and ECS.
+
+Terraform configuration validation and all
+29 mocked infrastructure tests passed.
+
+See [Terraform Documentation](terraform/README.md)
+for validation instructions and deployment limitations.
+
+No live AWS resources have been deployed.

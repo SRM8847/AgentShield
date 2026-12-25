@@ -1,0 +1,49 @@
+Terraform v1.17.3
+on linux_amd64
++ provider registry.terraform.io/hashicorp/aws v6.75.0
+
+Success! The configuration is valid.
+
+tests/compute_security.tftest.hcl... in progress
+  run "required_private_endpoints"... pass
+  run "private_endpoint_dns"... pass
+  run "restricted_image_layer_access"... pass
+  run "no_public_ecs_addresses"... pass
+  run "staged_service_configuration"... pass
+  run "ecs_network_isolation"... pass
+  run "non_root_application_containers"... pass
+  run "read_only_workload_filesystems"... pass
+  run "agent_secret_isolation"... pass
+tests/compute_security.tftest.hcl... tearing down
+tests/compute_security.tftest.hcl... pass
+tests/data_security.tftest.hcl... in progress
+  run "private_database"... pass
+  run "database_encryption"... pass
+  run "database_deletion_protection"... pass
+  run "database_backup_retention"... pass
+  run "managed_database_password"... pass
+  run "separate_database_secrets"... pass
+  run "secret_recovery_protection"... pass
+  run "workload_log_retention"... pass
+tests/data_security.tftest.hcl... tearing down
+tests/data_security.tftest.hcl... pass
+tests/identity_registry.tftest.hcl... in progress
+  run "immutable_registry"... pass
+  run "registry_security_configuration"... pass
+  run "separate_workload_identities"... pass
+  run "restricted_ecs_trust"... pass
+  run "agent_cannot_access_secrets"... pass
+  run "conditional_integration_permissions"... pass
+  run "restricted_image_repository"... pass
+tests/identity_registry.tftest.hcl... tearing down
+tests/identity_registry.tftest.hcl... pass
+tests/networking.tftest.hcl... in progress
+  run "private_subnet_configuration"... pass
+  run "multi_az_network_configuration"... pass
+  run "agent_database_isolation"... pass
+  run "gateway_database_access"... pass
+  run "gateway_tool_execution_boundary"... pass
+tests/networking.tftest.hcl... tearing down
+tests/networking.tftest.hcl... pass
+
+Success! 29 passed, 0 failed.

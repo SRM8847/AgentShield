@@ -128,6 +128,28 @@ and integrated graphics.
 Local inference was performed without a dedicated
 NVIDIA GPU.
 
+## AWS Infrastructure as Code
+
+AgentShield includes eight reusable Terraform
+modules for a proposed AWS deployment:
+
+- VPC and private network segmentation.
+- IAM workload and execution identities.
+- Encrypted ECR container registry.
+- Private RDS PostgreSQL infrastructure.
+- Secrets Manager credential resources.
+- CloudWatch workload log groups.
+- Private AWS service endpoints.
+- ECS Fargate task definitions.
+
+All 29 mocked Terraform infrastructure tests passed.
+
+No AWS resources were provisioned, and live cloud
+integration remains outside the completed evaluation.
+
+See [Terraform Infrastructure](infrastructure/aws/terraform/README.md)
+for implementation details.
+
 ## Project Scope and Limitations
 
 AgentShield is a security engineering prototype,
