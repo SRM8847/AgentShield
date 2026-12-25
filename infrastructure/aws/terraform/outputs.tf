@@ -37,3 +37,23 @@ output "identity_contract" {
   description = "IAM configuration for offline validation."
   value       = module.iam.identity_contract
 }
+
+output "database_address" {
+  description = "Private database endpoint."
+  value       = module.rds.database_address
+}
+
+output "database_security_configuration" {
+  description = "RDS configuration for offline security validation."
+  value       = module.rds.security_configuration
+}
+
+output "secret_security_configuration" {
+  description = "Secret metadata for offline validation."
+  value       = module.secrets.security_configuration
+}
+
+output "observability_configuration" {
+  description = "CloudWatch retention settings."
+  value       = module.observability.security_configuration
+}

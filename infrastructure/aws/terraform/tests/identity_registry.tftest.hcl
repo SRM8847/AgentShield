@@ -74,16 +74,16 @@ run "agent_cannot_access_secrets" {
   }
 }
 
-run "future_integration_permissions_disabled" {
+run "conditional_integration_permissions" {
   command = plan
 
   assert {
     condition = (
       !output.identity_contract.bedrock_permissions_enabled &&
-      output.identity_contract.gateway_secret_policy_count == 0
+      output.identity_contract.gateway_secret_policy_count == 1
     )
 
-    error_message = "Unconfigured cloud integration permissions must remain disabled."
+    error_message = "Bedrock must remain disabled and gateway secret access must be configured."
   }
 }
 
