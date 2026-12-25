@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from app.auth import Principal, require_principal
 from app.policy import evaluate_policy
 from app.guardrails import screen_text
+from app.dlp import DLPError, redact_text
 
 from app.registry import (
     TOOL_REGISTRY,
@@ -113,6 +114,37 @@ def execute_tool(
                     "status": "denied",
                     "reason": "prompt_injection_detected",
                     "findings": list(screening.findings)
+                }
+            )
+
+    if request.tool_name == "search_documents":
+
+        try:
+
+            dlp_result = redact_text(
+                arguments["query"]
+            )
+
+        except DLPError:
+
+            return JSONResponse(
+                status_code=503,
+                content={
+                    "status": "denied",
+                    "reason": "dlp_unavailable"
+                }
+            )
+
+        if dlp_result.count > 0:
+
+            return JSONResponse(
+                status_code=403,
+                content={
+                    "status": "denied",
+                    "reason": "sensitive_data_in_query",
+                    "categories": list(
+                        dlp_result.categories
+                    )
                 }
             )
 

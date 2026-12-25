@@ -215,3 +215,43 @@ def redact_text(text: str) -> DLPResult:
         raise DLPError(
             "Sensitive information screening failed."
         ) from exc
+
+
+def redact_message_content(content):
+
+    if isinstance(content, str):
+        return redact_text(content).text
+
+    if isinstance(content, list):
+
+        safe_blocks = []
+
+        for block in content:
+
+            if isinstance(block, str):
+
+                safe_blocks.append(
+                    redact_text(block).text
+                )
+
+            elif (
+                isinstance(block, dict)
+                and block.get("type") == "text"
+                and isinstance(block.get("text"), str)
+            ):
+
+                safe_blocks.append({
+                    "type": "text",
+                    "text": redact_text(
+                        block["text"]
+                    ).text
+                })
+
+            else:
+                raise DLPError(
+                    "Unsupported message content."
+                )
+
+        return safe_blocks
+
+    raise DLPError("Unsupported message content.")

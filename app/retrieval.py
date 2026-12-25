@@ -5,6 +5,7 @@ import psycopg
 
 from app.auth import Principal
 from app.guardrails import screen_text
+from app.dlp import DLPError, redact_text
 from app.embeddings import (
     EmbeddingError,
     generate_embeddings,
@@ -19,6 +20,9 @@ def screen_documents(rows) -> dict:
 
     documents = []
     quarantined = []
+
+    redaction_count = 0
+    redaction_categories = set()
 
     for document_id, title, content in rows:
 
@@ -35,10 +39,33 @@ def screen_documents(rows) -> dict:
 
             continue
 
+        try:
+
+            safe_title = redact_text(title)
+            safe_content = redact_text(content)
+
+        except DLPError as exc:
+
+            raise RetrievalError(
+                "Document DLP unavailable."
+            ) from exc
+
+        redaction_count += (
+            safe_title.count + safe_content.count
+        )
+
+        redaction_categories.update(
+            safe_title.categories
+        )
+
+        redaction_categories.update(
+            safe_content.categories
+        )
+
         documents.append({
             "document_id": document_id,
-            "title": title,
-            "content": content
+            "title": safe_title.text,
+            "content": safe_content.text
         })
 
     return {
@@ -47,6 +74,10 @@ def screen_documents(rows) -> dict:
         "screening": {
             "quarantined_count": len(quarantined),
             "quarantined": quarantined
+        },
+        "redaction": {
+            "count": redaction_count,
+            "categories": sorted(redaction_categories)
         }
     }
 

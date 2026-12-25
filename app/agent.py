@@ -19,6 +19,7 @@ from langgraph.graph import (
 from langgraph.prebuilt import tools_condition
 
 from app.guardrails import screen_text
+from app.dlp import DLPError, redact_message_content
 
 from app.response import (
     AgentResponseError,
@@ -112,9 +113,54 @@ def call_model(state: MessagesState):
         )
     )
 
+    try:
+
+        model_messages = [
+            message.model_copy(
+                update={
+                    "content": redact_message_content(
+                        message.content
+                    )
+                }
+            )
+            if isinstance(message, HumanMessage)
+            else message
+            for message in state["messages"]
+        ]
+
+    except DLPError:
+
+        return {
+            "messages": [
+                AIMessage(
+                    content="Request blocked: DLP unavailable."
+                )
+            ]
+        }
+
     response = get_model_with_tools().invoke(
-        [instructions] + state["messages"]
+        [instructions] + model_messages
     )
+
+    try:
+
+        response = response.model_copy(
+            update={
+                "content": redact_message_content(
+                    response.content
+                )
+            }
+        )
+
+    except DLPError:
+
+        return {
+            "messages": [
+                AIMessage(
+                    content="Response blocked: DLP unavailable."
+                )
+            ]
+        }
 
     return {"messages": [response]}
 
@@ -185,10 +231,27 @@ def main():
         if isinstance(message, AIMessage):
 
             if message.tool_calls:
-                print("Tool requested:", message.tool_calls)
+                print(
+                    "Tool requested:",
+                    [
+                        {
+                            "name": call["name"],
+                            "id": call["id"]
+                        }
+                        for call in message.tool_calls
+                    ]
+                )
 
         elif isinstance(message, ToolMessage):
-            print("Tool result:", message.content)
+            try:
+                print(
+                    "Tool result:",
+                    redact_message_content(message.content)
+                )
+            except DLPError:
+                print(
+                    "Tool result withheld: DLP unavailable."
+                )
 
     try:
         final_response = require_final_text(

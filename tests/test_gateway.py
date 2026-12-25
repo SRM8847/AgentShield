@@ -432,5 +432,55 @@ class TestGateway(unittest.TestCase):
         mock_dispatch.assert_not_called()
 
 
+    @patch("app.gateway.dispatch_tool")
+    @patch("app.gateway.evaluate_policy")
+    def test_sensitive_query_blocked(
+        self, mock_policy, mock_dispatch
+    ):
+
+        response = self.execute(
+            "search_documents",
+            {"query": "Find alice@example.com"}
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+        self.assertEqual(
+            response.json()["reason"],
+            "sensitive_data_in_query"
+        )
+
+        mock_policy.assert_not_called()
+        mock_dispatch.assert_not_called()
+
+    @patch("app.gateway.dispatch_tool")
+    @patch("app.gateway.evaluate_policy")
+    @patch("app.gateway.redact_text")
+    def test_gateway_dlp_failure_blocks_execution(
+        self, mock_dlp, mock_policy, mock_dispatch
+    ):
+
+        from app.dlp import DLPError
+
+        mock_dlp.side_effect = DLPError(
+            "Unavailable"
+        )
+
+        response = self.execute(
+            "search_documents",
+            {"query": "Authentication incident"}
+        )
+
+        self.assertEqual(response.status_code, 503)
+
+        self.assertEqual(
+            response.json()["reason"],
+            "dlp_unavailable"
+        )
+
+        mock_policy.assert_not_called()
+        mock_dispatch.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

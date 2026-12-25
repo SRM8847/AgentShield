@@ -402,3 +402,27 @@ test payment data and synthetic credentials.
 
 The DLP engine will be integrated into the AI agent
 and security gateway in the next development phase.
+
+## Phase 10B - End-to-End DLP Enforcement
+
+Integrated sensitive information detection into the
+agent input and output processing pipeline.
+
+Added independent DLP screening for retrieval queries
+at the FastAPI gateway.
+
+Authorized documents are now screened and redacted before
+their contents are returned to the agent.
+
+Removed raw tool arguments from normal CLI debugging
+output to reduce unnecessary exposure.
+
+Implemented fail-closed behavior when the DLP engine
+cannot complete its screening operation.
+
+Authorization and DLP remain separate security controls:
+an authorized identity may retrieve a document without
+necessarily receiving all its sensitive information.
+
+The current recognizers cover selected information
+categories and do not guarantee complete leakage prevention.
