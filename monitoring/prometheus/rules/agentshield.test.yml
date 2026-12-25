@@ -1,0 +1,98 @@
+rule_files:
+
+  - agentshield.yml
+
+evaluation_interval: 15s
+
+tests:
+
+  - interval: 15s
+
+    input_series:
+
+      - series: 'up{job="agentshield",instance="127.0.0.1:8000"}'
+
+        values: '0+0x20'
+
+    alert_rule_test:
+
+      - eval_time: 15s
+
+        alertname: AgentShieldGatewayDown
+
+        exp_alerts: []
+
+      - eval_time: 1m
+
+        alertname: AgentShieldGatewayDown
+
+        exp_alerts:
+
+          - exp_labels:
+
+              job: agentshield
+              instance: "127.0.0.1:8000"
+              severity: critical
+
+            exp_annotations:
+
+              summary: AgentShield gateway unavailable
+
+
+  - interval: 15s
+
+    input_series:
+
+      - series: 'up{job="agentshield",instance="127.0.0.1:8000"}'
+
+        values: '1+0x20'
+
+    alert_rule_test:
+
+      - eval_time: 1m
+
+        alertname: AgentShieldGatewayDown
+
+        exp_alerts: []
+
+
+  - interval: 15s
+
+    input_series:
+
+      - series: 'agentshield_security_events_total{event="security_screening",outcome="denied",reason="sensitive_data_in_query"}'
+
+        values: '0+1x20'
+
+    alert_rule_test:
+
+      - eval_time: 5m
+
+        alertname: AgentShieldDLPViolations
+
+        exp_alerts:
+
+          - exp_labels:
+
+              severity: high
+
+            exp_annotations:
+
+              summary: Elevated sensitive data violations
+
+
+  - interval: 15s
+
+    input_series:
+
+      - series: 'agentshield_security_events_total{event="security_screening",outcome="denied",reason="sensitive_data_in_query"}'
+
+        values: '0+0x20'
+
+    alert_rule_test:
+
+      - eval_time: 5m
+
+        alertname: AgentShieldDLPViolations
+
+        exp_alerts: []

@@ -793,3 +793,34 @@ and provides less network isolation than separate
 container networks.
 
 No AWS infrastructure was provisioned.
+
+## Phase 14C - Dashboards and Alerting as Code
+
+Created a reproducible Grafana dashboard generator
+and version-controlled dashboard JSON.
+
+The dashboard exposes gateway availability,
+request throughput, HTTP response status, P95
+latency, security denials, tool outcomes and
+human approval activity.
+
+Added seven Prometheus security and operational
+alert rules.
+
+Implemented rule tests using synthetic time-series
+data to verify outage detection and sensitive
+data violation alert behavior.
+
+Dashboard and alert configurations are provisioned
+automatically from repository files.
+
+Metrics remain process-local counters collected
+by Prometheus. Counter-based increase queries
+require sufficient collected samples.
+
+The alert thresholds are initial development
+settings and have not been calibrated using
+production traffic.
+
+Alert evaluation is enabled, but external alert
+notification delivery has not been configured.
