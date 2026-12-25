@@ -395,3 +395,26 @@ before removing generated security resources.
 
 Scanner containers are started temporarily with
 automatic removal and are not permanent services.
+
+## Phase 18 - Evidence Preservation
+
+Before removing the local development environment,
+preserve the following project resources:
+
+- Application source code and Git history.
+- Dockerfiles and Compose configurations.
+- Python dependency manifests and lock files.
+- Database migrations and synthetic source documents.
+- Security policies and automated tests.
+- Evaluation reports and benchmark results.
+- Reviewed security scanner summaries.
+- Reviewed CycloneDX SBOM.
+- Architecture and configuration documentation.
+- Grafana dashboard and Prometheus alert definitions.
+
+Temporary scanner reports, development containers,
+model weights and virtual environments may be removed
+after successful project publication and verification.
+
+Actual credentials, private signing keys and
+authentication tokens must not be published.

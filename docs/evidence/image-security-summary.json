@@ -1,0 +1,494 @@
+{
+  "total_finding_entries": 233,
+  "severity_counts": {
+    "LOW": 68,
+    "HIGH": 53,
+    "MEDIUM": 74,
+    "UNKNOWN": 38
+  },
+  "fixable_high_critical": 0,
+  "unfixed_high_critical": 53,
+  "blocking_findings": [],
+  "unfixed_findings": [
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "bsdutils",
+      "installed": "1:2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-91094",
+      "package": "dpkg",
+      "installed": "1.22.22",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-54369",
+      "package": "libacl1",
+      "installed": "2.3.2-2+b1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "libblkid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-146838",
+      "package": "libc-bin",
+      "installed": "2.41-12+deb13u6",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-146838",
+      "package": "libc6",
+      "installed": "2.41-12+deb13u6",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "liblastlog2-2",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "libmount1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2025-69720",
+      "package": "libncursesw6",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "libsmartcols1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-119373",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-119374",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-119379",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-119586",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-154739",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-154740",
+      "package": "libsqlite3-0",
+      "installed": "3.46.1-7+deb13u2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-16742",
+      "package": "libsystemd0",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2025-69720",
+      "package": "libtinfo6",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-16742",
+      "package": "libudev1",
+      "installed": "257.13-1~deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "libuuid1",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "login",
+      "installed": "1:4.16.0-2+really2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "mount",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2025-69720",
+      "package": "ncurses-base",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2025-69720",
+      "package": "ncurses-bin",
+      "installed": "6.5+20250216-2",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-9538",
+      "package": "perl-base",
+      "installed": "5.40.1-6+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-76642",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78408",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78409",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    },
+    {
+      "target": "/scan/image.tar (debian 13.8)",
+      "type": "debian",
+      "id": "CVE-2026-78410",
+      "package": "util-linux",
+      "installed": "2.41.5-0+deb13u1",
+      "fixed": null,
+      "severity": "HIGH"
+    }
+  ],
+  "sbom_format": "CycloneDX",
+  "sbom_components": 189,
+  "security_gate_passed": true
+}

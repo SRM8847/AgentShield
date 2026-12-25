@@ -1,0 +1,25 @@
+{
+  "bandit": {
+    "total_findings": 32,
+    "severity_counts": {
+      "LOW": 32
+    },
+    "blocking_findings": 0,
+    "blocking_details": []
+  },
+  "pip_audit": {
+    "dependencies_reported": 89,
+    "raw_vulnerability_entries": 0,
+    "vulnerable_package_findings": 0,
+    "vulnerabilities": [],
+    "skipped_dependencies": [
+      {
+        "name": "en-core-web-sm",
+        "skip_reason": "Dependency not found on PyPI and could not be audited: en-core-web-sm (3.8.0)"
+      }
+    ],
+    "unexpected_skipped": []
+  },
+  "scanner_errors": false,
+  "security_gate_passed": true
+}

@@ -1289,3 +1289,29 @@ as residual risks and are not treated as resolved.
 Removing packages from the final filesystem does
 not necessarily remove their contents from earlier
 container image layers.
+
+## Phase 18 - Documentation and Release Preparation
+
+The main local implementation has reached the
+release preparation stage.
+
+Documented the project objectives, system
+architecture, trust boundaries, threat model
+and implemented security controls.
+
+Generated the evaluation documentation directly
+from recorded benchmark reports to avoid manually
+entering or overstating measured results.
+
+Preserved security scanner summaries outside
+the temporary scanner report directory.
+
+Documented remaining container vulnerabilities
+as residual risks rather than treating a passing
+security gate as proof of complete security.
+
+No additional runtime dependencies were introduced
+during this phase.
+
+Live AWS infrastructure deployment and testing
+remain outside the completed local evaluation.
