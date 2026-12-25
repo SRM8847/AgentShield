@@ -7,3 +7,7 @@ __pycache__/
 !.env.example
 .pytest_cache/
 *.log
+
+# Security tooling and locally generated scanner reports
+.venv-security/
+security/reports/

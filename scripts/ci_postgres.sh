@@ -274,7 +274,7 @@ if not concurrency_result.wasSuccessful():
 
     raise SystemExit(1)
 
-print("\\nPostgreSQL integration tests passed.")
+print("\nPostgreSQL integration tests passed.")
 
 
 PY

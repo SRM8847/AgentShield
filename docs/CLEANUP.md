@@ -354,3 +354,25 @@ No additional persistent database volumes are required.
 
 The original development database remains independent
 of CI integration testing.
+
+## Phase 17C and 17D - Python Security Tooling
+
+| Resource | Location |
+|---|---|
+| Security virtual environment | .venv-security/ |
+| Locally generated scan reports | security/reports/ |
+| Security dependency manifest | requirements.security.txt |
+| Resolved scanner dependencies | requirements.security.lock.txt |
+| Security runner | scripts/ci_python_security.sh |
+
+The security virtual environment can be deleted
+after development and final verification.
+
+Preserve the dependency files, security runner
+and CI workflow for reproducible checks.
+
+Review and export any required scanner evidence
+before removing locally generated reports.
+
+Security tools were not installed globally or
+inside the application virtual environment.

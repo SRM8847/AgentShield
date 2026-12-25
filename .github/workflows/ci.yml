@@ -61,6 +61,20 @@ jobs:
         run: |
           bash scripts/ci_postgres.sh agentshield-app:ci
 
+      - name: Install isolated Python security tools
+        run: |
+          python3 -m venv .venv-security
+
+          .venv-security/bin/python -m pip install \
+            --no-cache-dir \
+            -r requirements.security.lock.txt
+
+          .venv-security/bin/python -m pip check
+
+      - name: Run Python security gates
+        run: |
+          bash scripts/ci_python_security.sh agentshield-app:ci
+
 
   policy-tests:
 

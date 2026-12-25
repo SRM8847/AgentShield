@@ -1158,3 +1158,30 @@ document ingestion and model inference.
 
 The original development database and stored
 embeddings were not modified during CI testing.
+
+## Phase 17C and 17D - Python Security Scanning
+
+Integrated Bandit static analysis and pip-audit
+dependency vulnerability scanning.
+
+Security tooling is maintained in a separate
+virtual environment with its own dependency files.
+
+Dependency auditing targets the packages actually
+installed inside the application Docker image
+rather than the developer's Python environment.
+
+Scanner reports are evaluated against explicit
+security gate criteria.
+
+Potentially significant static findings, known
+dependency vulnerabilities and unexpected audit
+failures prevent the security gate from passing.
+
+The externally distributed spaCy language model
+is tracked as a potential advisory coverage gap.
+
+Raw scanner reports remain outside version control
+pending review and sanitization.
+
+No production dependencies were added for scanning.
