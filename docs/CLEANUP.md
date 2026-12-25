@@ -143,3 +143,25 @@ infrastructure cleanup.
 
 Preserve all Rego policy files and policy tests as
 part of the project source code.
+
+## Phase 8A - Knowledge Base Infrastructure
+
+| Resource | Identifier / Location |
+|---|---|
+| PostgreSQL container | agentshield-postgres |
+| PostgreSQL image | pgvector/pgvector:pg16 |
+| Persistent volume | agentshield_postgres_data |
+| PostgreSQL host port | localhost:55432 |
+| Embedding model | all-minilm:l6-v2 |
+| Embedding storage | agentshield_ollama_data |
+| Administrator password | Project .env file |
+| Reader password | ~/.config/agentshield/db-reader-password |
+| Python dependencies | .venv/ |
+
+PostgreSQL and its stored data should be removed only
+after exporting any required reports and audit records.
+
+Preserve the synthetic document dataset, ingestion
+script, dependency manifests and Compose configuration.
+
+Never commit database credentials.

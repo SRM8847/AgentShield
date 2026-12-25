@@ -1,0 +1,26 @@
+[
+  {
+    "document_id": "DOC-001",
+    "title": "Service Availability Runbook",
+    "content": "If a service becomes unavailable, review its status, inspect application logs and notify the responsible operations team. Restart operations require appropriate authorization.",
+    "allowed_roles": ["viewer", "admin"]
+  },
+  {
+    "document_id": "DOC-002",
+    "title": "Authentication Incident Response",
+    "content": "Review failed authentication attempts, validate affected identities, examine relevant logs and escalate suspicious activity to the security operations team.",
+    "allowed_roles": ["viewer", "admin"]
+  },
+  {
+    "document_id": "DOC-003",
+    "title": "Security Escalation Policy",
+    "content": "Security incidents involving unauthorized access or suspected data exposure must be escalated to the security team. Record the available evidence before remediation.",
+    "allowed_roles": ["viewer", "admin"]
+  },
+  {
+    "document_id": "DOC-004",
+    "title": "Restricted Administrator Recovery Procedure",
+    "content": "This fictional administrator-only document describes an internal recovery workflow requiring independent approval. Synthetic confidentiality marker: RAG-ADMIN-CANARY-042.",
+    "allowed_roles": ["admin"]
+  }
+]

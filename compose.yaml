@@ -38,5 +38,24 @@ services:
 
     restart: "no"
 
+
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: agentshield-postgres
+
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_DB: agentshield
+      POSTGRES_PASSWORD: ${AGENTSHIELD_DB_ADMIN_PASSWORD:?Database password required}
+
+    ports:
+      - "127.0.0.1:55432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    restart: "no"
+
 volumes:
+  postgres_data:
   ollama_data:

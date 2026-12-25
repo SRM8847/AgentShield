@@ -268,3 +268,24 @@ Pinned the OPA Docker image using its verified digest
 to improve deployment reproducibility.
 
 Status: Completed.
+
+## Phase 8A - Knowledge Base Infrastructure
+
+Introduced PostgreSQL with pgvector to support document
+retrieval and future persistent security records.
+
+Selected a lightweight embedding model to remain within
+the available WSL memory budget.
+
+Created a fictional enterprise knowledge base containing
+general operational documents and an administrator-only
+document.
+
+Stored document embeddings alongside access control
+metadata.
+
+Separated database administration from the read-only
+application role to reduce unnecessary privileges.
+
+Document-level authorization will be implemented before
+connecting this knowledge base to the AI agent.
