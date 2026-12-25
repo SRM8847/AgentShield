@@ -104,6 +104,28 @@ The project includes three evaluation programs:
 Measured results are available in
 [Evaluation Results](docs/EVALUATION.md).
 
+
+## Project Demonstration
+
+### Security Observability
+
+![AgentShield Grafana dashboard](docs/images/grafana-dashboard.png)
+
+### Agent Runtime Protection
+
+![Agent security controls](docs/images/agent-security-controls.png)
+
+### Independent Human Approval
+
+![Human approval workflow](docs/images/human-approval.png)
+
+### Offline AWS Infrastructure Validation
+
+![Terraform validation](docs/images/terraform-validation.png)
+
+The infrastructure evidence represents mocked
+local Terraform validation, not live AWS deployment.
+
 ## Documentation
 
 - [Architecture](docs/ARCHITECTURE.md)
