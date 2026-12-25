@@ -875,3 +875,21 @@ model availability, DLP, authentication and metrics.
 The dependency lock and base image digest improve
 reproducibility, but the lock file does not contain
 cryptographic hashes for every installed package.
+
+### Phase 15B - Offline DLP Follow-up
+
+The initial container smoke test passed but exposed
+unexpected public suffix list refresh attempts and
+cache write warnings.
+
+Configured tldextract to use its bundled public
+suffix snapshot without remote refresh requests.
+
+Moved temporary cache paths to writable temporary
+storage.
+
+Extended the container smoke test to reject
+unexpected external HTTP requests during DLP.
+
+The bundled suffix data is updated when the
+corresponding dependency is deliberately upgraded.

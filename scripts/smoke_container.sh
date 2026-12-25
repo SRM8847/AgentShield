@@ -17,6 +17,7 @@ docker run --rm -i \
     "$IMAGE" - <<'PY'
 import os
 import spacy
+from unittest.mock import patch
 
 from pathlib import Path
 from fastapi.testclient import TestClient
@@ -64,9 +65,18 @@ spacy.load("en_core_web_sm")
 print("spaCy model loading: PASS")
 
 
-result = redact_text(
-    "Contact alice@example.com"
-)
+with patch(
+    "requests.sessions.Session.request",
+    side_effect=AssertionError("Unexpected external HTTP request")
+) as external_request:
+
+    result = redact_text(
+        "Contact alice@example.com"
+    )
+
+    external_request.assert_not_called()
+
+print("Offline domain validation: PASS")
 
 assert "alice@example.com" not in result.text
 

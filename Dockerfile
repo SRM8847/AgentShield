@@ -10,6 +10,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     HOME=/home/agentshield \
     PATH=/opt/venv/bin:$PATH
 
+# Keep domain validation offline and temporary caches writable.
+ENV TLDEXTRACT_PUBLIC_SUFFIX_LIST_URLS="" \
+    XDG_CACHE_HOME=/tmp/agentshield-cache \
+    TLDEXTRACT_CACHE=/tmp/agentshield-cache/tldextract
+
 WORKDIR /opt/agentshield
 
 # The non-root UID matches the current local
