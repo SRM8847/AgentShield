@@ -182,3 +182,22 @@ Removing the virtual environment during final cleanup
 will remove these installed libraries and NLP model.
 
 Preserve the dependency manifests and DLP source code.
+
+## Phase 11A - Approval Persistence
+
+| Resource | Location |
+|---|---|
+| Approval database table | PostgreSQL approvals |
+| Database role | agentshield_approval_writer |
+| Approval database password | ~/.config/agentshield/db-approval-password |
+
+Approval data uses the existing PostgreSQL volume.
+No new Docker service or Python dependency was required.
+
+The approval database role and table will be removed
+with the project PostgreSQL data volume during cleanup.
+
+Remove the dedicated database password after confirming
+that approval data has been exported or is no longer required.
+
+Preserve the migration files and application source.

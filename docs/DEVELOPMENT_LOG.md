@@ -426,3 +426,27 @@ necessarily receiving all its sensitive information.
 
 The current recognizers cover selected information
 categories and do not guarantee complete leakage prevention.
+
+## Phase 11A - Persistent Approval Store
+
+Implemented a PostgreSQL-backed approval lifecycle
+for sensitive simulated operations.
+
+Created a dedicated database identity with restricted
+column-level update permissions.
+
+Bound each approval to its requester, tool name,
+operation arguments and expiration time.
+
+Used atomic database updates to enforce single-use
+approval consumption and prevent self-approval.
+
+Approval requests remain unusable after expiration.
+Denied and consumed requests cannot be reused.
+
+Introduced transaction-isolated integration tests
+that roll back test approval records.
+
+The approval repository is not exposed to the AI agent.
+Authentication, independent approver authorization and
+FastAPI integration will be implemented in Phase 11B.
