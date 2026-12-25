@@ -2,9 +2,10 @@ from fastapi import FastAPI, Request, Depends
 from fastapi.responses import JSONResponse
 from fastapi.exceptions import RequestValidationError
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.auth import Principal, require_principal
+from app.policy import evaluate_policy
 
 from app.registry import (
     TOOL_REGISTRY,
@@ -86,18 +87,43 @@ def execute_tool(
             }
         )
 
-    if spec.permission not in principal.permissions:
+    try:
+        arguments = spec.schema.model_validate(
+            request.arguments
+        ).model_dump()
+
+    except ValidationError:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "status": "denied",
+                "reason": "invalid_arguments"
+            }
+        )
+
+    decision = evaluate_policy(principal, spec)
+
+    if not decision.available:
+        return JSONResponse(
+            status_code=503,
+            content={
+                "status": "denied",
+                "reason": "policy_unavailable"
+            }
+        )
+
+    if not decision.allow:
         return JSONResponse(
             status_code=403,
             content={
                 "status": "denied",
-                "reason": "insufficient_permissions"
+                "reason": decision.reason
             }
         )
 
-    # Sensitive operations remain blocked until approval
-    # enforcement is implemented.
-    if spec.risk != "low" or spec.approval_required:
+    # Defense in depth: sensitive actions remain disabled
+    # until human approval enforcement is implemented.
+    if spec.approval_required or spec.risk != "low":
         return JSONResponse(
             status_code=403,
             content={
@@ -108,7 +134,7 @@ def execute_tool(
 
     result = dispatch_tool(
         name=request.tool_name,
-        arguments=request.arguments
+        arguments=arguments
     )
 
     if result["status"] == "denied":

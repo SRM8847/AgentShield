@@ -71,7 +71,7 @@ def execute_remote_tool(
                 }
 
             if response.status_code in (
-                200, 403, 404, 422
+                200, 403, 404, 422, 503
             ):
                 result = response.json()
 

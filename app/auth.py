@@ -20,16 +20,6 @@ DEMO_SUBJECTS = {
     "admin": "admin",
 }
 
-ROLE_PERMISSIONS = {
-    "viewer": frozenset({
-        "service:read"
-    }),
-
-    "admin": frozenset({
-        "service:read",
-        "service:restart"
-    }),
-}
 
 bearer = HTTPBearer(auto_error=False)
 
@@ -39,7 +29,6 @@ class Principal:
 
     subject: str
     role: str
-    permissions: frozenset[str]
 
 
 def load_public_key():
@@ -105,6 +94,5 @@ def require_principal(
 
     return Principal(
         subject=subject,
-        role=role,
-        permissions=ROLE_PERMISSIONS[role]
+        role=role
     )

@@ -293,5 +293,57 @@ class TestGateway(unittest.TestCase):
         )
 
 
+    @patch("app.gateway.dispatch_tool")
+    @patch("app.gateway.evaluate_policy")
+    def test_policy_outage_blocks_execution(
+        self, mock_policy, mock_dispatch
+    ):
+
+        from app.policy import PolicyDecision
+
+        mock_policy.return_value = PolicyDecision(
+            allow=False,
+            reason="policy_unavailable",
+            available=False
+        )
+
+        response = self.execute(
+            "get_service_status",
+            {"service_name": "payment-api"}
+        )
+
+        self.assertEqual(response.status_code, 503)
+
+        self.assertEqual(
+            response.json()["reason"],
+            "policy_unavailable"
+        )
+
+        mock_dispatch.assert_not_called()
+
+    @patch("app.gateway.dispatch_tool")
+    @patch("app.gateway.evaluate_policy")
+    def test_high_risk_safeguard(
+        self, mock_policy, mock_dispatch
+    ):
+
+        from app.policy import PolicyDecision
+
+        mock_policy.return_value = PolicyDecision(
+            allow=True,
+            reason="authorized"
+        )
+
+        response = self.execute(
+            "simulate_service_restart",
+            {"service_name": "authentication"},
+            subject="admin"
+        )
+
+        self.assertEqual(response.status_code, 403)
+
+        mock_dispatch.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()
