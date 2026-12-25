@@ -381,3 +381,24 @@ the boundary between document titles and content.
 
 The incident reinforced the importance of testing every
 untrusted input boundary independently.
+
+## Phase 10A - Sensitive Information Detection
+
+Implemented a reusable data leakage prevention module
+using Microsoft Presidio and custom secret recognizers.
+
+Selected a lightweight spaCy NLP model to reduce
+resource consumption on the development laptop.
+
+Combined PII findings and credential detection spans
+before anonymization to avoid partially redacting
+overlapping sensitive information.
+
+The module returns redacted text and detection metadata
+without returning the original sensitive values.
+
+Added automated tests using fictional email addresses,
+test payment data and synthetic credentials.
+
+The DLP engine will be integrated into the AI agent
+and security gateway in the next development phase.

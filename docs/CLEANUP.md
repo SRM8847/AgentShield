@@ -165,3 +165,20 @@ Preserve the synthetic document dataset, ingestion
 script, dependency manifests and Compose configuration.
 
 Never commit database credentials.
+
+## Phase 10A - Data Leakage Prevention Resources
+
+| Component | Installation location |
+|---|---|
+| presidio-analyzer | .venv/ |
+| presidio-anonymizer | .venv/ |
+| spaCy | .venv/ |
+| en_core_web_sm | .venv/ |
+
+All DLP dependencies are installed inside the project
+virtual environment.
+
+Removing the virtual environment during final cleanup
+will remove these installed libraries and NLP model.
+
+Preserve the dependency manifests and DLP source code.

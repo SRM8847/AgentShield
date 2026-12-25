@@ -8,3 +8,6 @@ httpx
 PyJWT[crypto]
 psycopg[binary]
 python-dotenv
+presidio-analyzer
+presidio-anonymizer
+spacy
