@@ -61,7 +61,7 @@ def simulate_restart(service_name: str) -> str:
     )
 
 
-class SearchArgs(BaseModel):
+class SearchModelArgs(BaseModel):
 
     model_config = ConfigDict(
         strict=True,
@@ -72,6 +72,8 @@ class SearchArgs(BaseModel):
         min_length=3,
         max_length=256
     )
+
+class SearchArgs(SearchModelArgs):
 
     limit: int = Field(
         default=2,
@@ -90,6 +92,7 @@ class ToolSpec:
     schema: type[BaseModel]
     handler: Callable
     requires_identity: bool = False
+    model_schema: type[BaseModel] | None = None
 
 
 TOOL_REGISTRY = {
@@ -105,6 +108,7 @@ TOOL_REGISTRY = {
         schema=SearchArgs,
         handler=search_documents,
         requires_identity=True,
+        model_schema=SearchModelArgs,
     ),
 
     "get_service_status": ToolSpec(
@@ -146,7 +150,9 @@ def tool_schemas() -> list[dict]:
             "function": {
                 "name": spec.name,
                 "description": spec.description,
-                "parameters": spec.schema.model_json_schema(),
+                "parameters": (
+                    spec.model_schema or spec.schema
+                ).model_json_schema(),
             },
         }
         for spec in TOOL_REGISTRY.values()

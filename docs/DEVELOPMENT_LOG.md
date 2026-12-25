@@ -315,3 +315,25 @@ the database reader itself is not isolated per user.
 
 Full prompt injection screening is planned for the
 next development phase.
+
+### Phase 8B - Tool Argument Reliability
+
+During end-to-end RAG testing, the local model generated
+a structured object instead of an integer for the
+document retrieval limit.
+
+Strict schema validation correctly rejected the
+malformed requests, but the model repeatedly attempted
+the same invalid operation.
+
+Separated the model-facing tool schema from the full
+execution schema to reduce unnecessary complexity for
+the local LLM.
+
+Preserved strict gateway validation and introduced a
+bounded invalid-argument retry policy.
+
+Added three regression tests covering schema exposure,
+malformed arguments and deterministic retry termination.
+
+The document access control tests remained successful.

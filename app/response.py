@@ -1,4 +1,6 @@
-from langchain_core.messages import AIMessage
+import json
+
+from langchain_core.messages import AIMessage, ToolMessage
 
 
 class AgentResponseError(RuntimeError):
@@ -61,3 +63,28 @@ def require_final_text(messages) -> str:
         )
 
     return text
+
+
+def invalid_tool_attempts(messages) -> int:
+
+    count = 0
+
+    for message in messages:
+
+        if not isinstance(message, ToolMessage):
+            continue
+
+        try:
+            result = json.loads(message.content)
+
+        except (ValueError, TypeError):
+            continue
+
+        if (
+            isinstance(result, dict)
+            and result.get("status") == "denied"
+            and result.get("reason") == "invalid_arguments"
+        ):
+            count += 1
+
+    return count
