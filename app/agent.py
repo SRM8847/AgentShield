@@ -17,6 +17,11 @@ from langgraph.graph import (
 
 from langgraph.prebuilt import tools_condition
 
+from app.response import (
+    AgentResponseError,
+    require_final_text,
+)
+
 from app.gateway_client import (
     fetch_tool_schemas,
     execute_remote_tool,
@@ -123,11 +128,20 @@ def main():
             if message.tool_calls:
                 print("Tool requested:", message.tool_calls)
 
-            elif message.content:
-                print("Agent:", message.content)
-
         elif isinstance(message, ToolMessage):
             print("Tool result:", message.content)
+
+    try:
+        final_response = require_final_text(
+            result["messages"]
+        )
+
+    except AgentResponseError as exc:
+        raise SystemExit(
+            f"Agent response error: {exc}"
+        )
+
+    print("Agent:", final_response)
 
 
 if __name__ == "__main__":
