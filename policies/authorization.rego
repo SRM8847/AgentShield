@@ -20,6 +20,8 @@ role_permissions := {
     ]
 }
 
+action := object.get(input, "action", "tool_request")
+
 has_permission if {
     input.tool.permission in role_permissions[input.subject.role]
 }
@@ -36,6 +38,7 @@ decision := {
     "allow": true,
     "reason": "authorized"
 } if {
+    action == "tool_request"
     has_permission
     input.tool.permission in {"service:read", "document:read"}
     input.tool.risk == "low"
@@ -46,6 +49,94 @@ decision := {
     "allow": false,
     "reason": "approval_not_configured"
 } if {
+    action == "tool_request"
     has_permission
     requires_approval
+}
+
+# Only registered simulated restart operations
+# participate in the approval workflow.
+
+approval_operation if {
+    input.tool.name == "simulate_service_restart"
+    input.tool.permission == "service:restart"
+    input.tool.approval_required == true
+    is_string(input.tool.risk)
+    input.tool.risk != "low"
+}
+
+valid_requester if {
+    is_string(input.approval.requester)
+    input.approval.requester != ""
+}
+
+# An administrator may request approval for
+# their own authorized operation.
+
+decision := {
+    "allow": true,
+    "reason": "authorized"
+} if {
+    action == "approval_request"
+    approval_operation
+    valid_requester
+    input.subject.role == "admin"
+    has_permission
+    input.subject.id == input.approval.requester
+}
+
+# Requesters may review their own requests.
+
+decision := {
+    "allow": true,
+    "reason": "authorized"
+} if {
+    action == "approval_review"
+    approval_operation
+    valid_requester
+    input.subject.role == "admin"
+    has_permission
+    input.subject.id == input.approval.requester
+}
+
+# Independent approvers may review requests.
+
+decision := {
+    "allow": true,
+    "reason": "authorized"
+} if {
+    action == "approval_review"
+    approval_operation
+    valid_requester
+    input.subject.role == "approver"
+    input.subject.id != input.approval.requester
+}
+
+# Approval decisions require a separate identity.
+
+decision := {
+    "allow": true,
+    "reason": "authorized"
+} if {
+    action == "approval_decide"
+    approval_operation
+    valid_requester
+    input.subject.role == "approver"
+    input.subject.id != input.approval.requester
+}
+
+# Execution still requires current authorization.
+# Approval validity and atomic consumption are
+# enforced independently by the gateway and database.
+
+decision := {
+    "allow": true,
+    "reason": "authorized"
+} if {
+    action == "approval_execute"
+    approval_operation
+    valid_requester
+    input.subject.role == "admin"
+    has_permission
+    input.subject.id == input.approval.requester
 }

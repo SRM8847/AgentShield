@@ -18,6 +18,7 @@ AUDIENCE = "agentshield-gateway"
 DEMO_SUBJECTS = {
     "viewer": "viewer",
     "admin": "admin",
+    "approver": "approver",
 }
 
 

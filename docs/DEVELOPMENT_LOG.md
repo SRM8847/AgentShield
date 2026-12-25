@@ -450,3 +450,27 @@ that roll back test approval records.
 The approval repository is not exposed to the AI agent.
 Authentication, independent approver authorization and
 FastAPI integration will be implemented in Phase 11B.
+
+## Phase 11B.1 - Approval Authorization Policies
+
+Added an independent approver identity to separate
+administrative operations from approval decisions.
+
+Extended the OPA authorization model with explicit
+actions for requesting, reviewing, deciding and
+executing approved operations.
+
+Kept the existing tool authorization behavior intact
+while developing the approval workflow.
+
+Approval execution requires both current policy
+authorization and independent database validation.
+An OPA allow decision alone does not grant execution.
+
+The current gateway continues to block privileged
+operations until approval endpoint integration is complete.
+
+Added 17 Rego tests and three Python policy client tests.
+
+The local identity issuer remains a development
+simulation rather than a production identity provider.

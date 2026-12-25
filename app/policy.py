@@ -31,8 +31,26 @@ def unavailable_decision() -> PolicyDecision:
 
 def evaluate_policy(
     principal: Principal,
-    spec: ToolSpec
+    spec: ToolSpec,
+    *,
+    action: str = "tool_request",
+    requester: str | None = None
 ) -> PolicyDecision:
+
+    valid_actions = {
+        "tool_request",
+        "approval_request",
+        "approval_review",
+        "approval_decide",
+        "approval_execute"
+    }
+
+    if action not in valid_actions:
+        return unavailable_decision()
+
+    if action != "tool_request":
+        if not isinstance(requester, str) or not requester.strip():
+            return unavailable_decision()
 
     payload = {
         "input": {
@@ -48,6 +66,12 @@ def evaluate_policy(
             }
         }
     }
+
+    if action != "tool_request":
+        payload["input"]["action"] = action
+        payload["input"]["approval"] = {
+            "requester": requester
+        }
 
     try:
 
