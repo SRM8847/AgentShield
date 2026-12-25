@@ -243,3 +243,28 @@ Automatic workflow retries were intentionally avoided
 because they could repeat sensitive tool operations.
 
 Added seven automated response validation tests.
+
+## Phase 7A - Policy Engine Deployment
+
+Deployed Open Policy Agent 1.23.3 as an independent
+Docker service.
+
+Created Rego policies for role-based authorization
+and administrative API protection.
+
+### Validation Results
+
+- All 33 existing Python tests passed.
+- All 10 Rego tests passed.
+- OPA management API returned HTTP 401.
+- OPA idle memory consumption was 16.16 MiB.
+
+### Engineering Decision
+
+Separated policy definitions from application code
+to make authorization easier to maintain and test.
+
+Pinned the OPA Docker image using its verified digest
+to improve deployment reproducibility.
+
+Status: Completed.
