@@ -11,3 +11,5 @@ python-dotenv
 presidio-analyzer
 presidio-anonymizer
 spacy
+
+prometheus-client==0.27.0

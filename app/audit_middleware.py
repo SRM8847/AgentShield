@@ -52,7 +52,10 @@ class AuditMiddleware:
 
     async def __call__(self, scope, receive, send):
 
-        if scope["type"] != "http":
+        if (
+            scope["type"] != "http"
+            or scope.get("path") == "/metrics"
+        ):
 
             await self.app(scope, receive, send)
 

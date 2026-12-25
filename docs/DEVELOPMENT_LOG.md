@@ -735,3 +735,33 @@ security violations and approval lifecycle auditing.
 The local audit records provide development evidence
 but do not constitute immutable or compliance-certified
 audit storage.
+
+## Phase 14A - Prometheus Instrumentation
+
+Introduced Prometheus instrumentation for the
+AgentShield gateway.
+
+The existing sanitized security event pipeline now
+updates counters and request latency histograms.
+
+Metrics cover HTTP requests, security decisions,
+approval activity and registered tool execution.
+
+Request IDs, approval IDs, user identities and raw
+tool arguments are excluded from metric labels.
+
+Metrics scraping is excluded from ordinary HTTP
+audit records to prevent monitoring traffic
+from distorting request statistics.
+
+The metrics endpoint is restricted to the local
+development environment through the gateway's
+loopback binding.
+
+Gateway metrics remain process-local and reset
+when the process restarts.
+
+Agent-only CLI events remain available through
+audit logs rather than the gateway metrics.
+
+Added nine automated metrics tests.

@@ -219,3 +219,17 @@ required for project documentation or demonstrations.
 Remove the project-specific audit directory only
 after the project is complete and the required
 evidence has been exported.
+
+## Phase 14A - Prometheus Python Instrumentation
+
+The prometheus-client dependency was installed in
+the project's Python virtual environment if required.
+
+It will be removed when the project virtual
+environment is deleted.
+
+Preserve requirements.txt and requirements.lock.txt
+to allow the monitoring stack to be recreated.
+
+No additional Docker resources were provisioned
+during this phase.

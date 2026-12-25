@@ -1,5 +1,10 @@
 from fastapi import FastAPI, Request, Depends
 from fastapi.responses import JSONResponse
+
+from fastapi.responses import Response
+from prometheus_client import CONTENT_TYPE_LATEST
+from app.metrics import render_metrics
+
 from fastapi.exceptions import RequestValidationError
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
@@ -73,6 +78,17 @@ async def validation_error_handler(
         content={
             "status": "denied",
             "reason": "invalid_request"
+        }
+    )
+
+
+@app.get("/metrics", include_in_schema=False)
+def metrics_endpoint():
+
+    return Response(
+        content=render_metrics(),
+        headers={
+            "Content-Type": CONTENT_TYPE_LATEST
         }
     )
 

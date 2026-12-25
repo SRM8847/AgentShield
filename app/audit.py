@@ -9,6 +9,8 @@ from pathlib import Path
 from threading import Lock
 from uuid import UUID
 
+from app.metrics import record_gateway_event
+
 
 REQUEST_ID = ContextVar(
     "audit_request_id",
@@ -310,6 +312,8 @@ def audit_event(component, event, **fields):
         if type(value) is int and value >= 0:
 
             record[field] = value
+
+    record_gateway_event(record)
 
     try:
 
