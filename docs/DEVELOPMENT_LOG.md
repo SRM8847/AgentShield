@@ -1356,3 +1356,18 @@ startup procedure.
 
 A complete independent clean-machine deployment
 has not yet been verified.
+
+### Infrastructure Image Reproducibility
+
+Replaced mutable Ollama and PostgreSQL image tags
+with repository digests obtained from the existing
+running containers.
+
+This preserves the evaluated infrastructure image
+versions without introducing new image downloads
+or changing the active deployment.
+
+Validated the updated Docker Compose configuration.
+
+LLM and embedding model tags remain a documented
+reproducibility limitation.

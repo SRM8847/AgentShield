@@ -2,7 +2,7 @@ name: agentshield
 
 services:
   ollama:
-    image: ollama/ollama:latest
+    image: ollama/ollama@sha256:668c3d617fb5909328accbb74eb435e2fde5573a6b8227636c6d90fa0abf52b5
     container_name: agentshield-ollama
 
     ports:
@@ -40,7 +40,7 @@ services:
 
 
   postgres:
-    image: pgvector/pgvector:pg16
+    image: pgvector/pgvector@sha256:e6d8e5e37ceb25639628e11ca011b90ff6f2b7beb9c2698b2575f3b0038a4c30
     container_name: agentshield-postgres
 
     environment:

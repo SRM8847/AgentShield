@@ -257,11 +257,14 @@ For permanent removal, review CLEANUP.md.
 This guide targets the reference Linux and WSL2
 development environment.
 
-The application Python base image, OPA and
-monitoring images are digest-pinned.
+The application Python base image and infrastructure
+container images are digest-pinned.
 
-Any remaining mutable image or model tags may
-resolve to newer artifacts in future installations.
+Scanner container images are also digest-pinned.
+
+Ollama models are referenced by model tags. These
+tags may resolve to updated model artifacts in
+future installations.
 
 The local deployment is not intended for public
 internet exposure.
