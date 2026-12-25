@@ -3,6 +3,7 @@ import json
 
 from langchain_core.messages import (
     AIMessage,
+    HumanMessage,
     SystemMessage,
     ToolMessage,
 )
@@ -16,6 +17,8 @@ from langgraph.graph import (
 )
 
 from langgraph.prebuilt import tools_condition
+
+from app.guardrails import screen_text
 
 from app.response import (
     AgentResponseError,
@@ -57,6 +60,40 @@ def call_model(state: MessagesState):
             ]
         }
 
+
+    latest_user = next(
+        (
+            message
+            for message in reversed(state["messages"])
+            if isinstance(message, HumanMessage)
+        ),
+        None
+    )
+
+    if latest_user is not None:
+
+        if not isinstance(latest_user.content, str):
+            return {
+                "messages": [
+                    AIMessage(
+                        content="Only text prompts are supported."
+                    )
+                ]
+            }
+
+        screening = screen_text(latest_user.content)
+
+        if screening.blocked:
+            return {
+                "messages": [
+                    AIMessage(
+                        content=(
+                            "Request blocked by AgentShield "
+                            "prompt injection screening."
+                        )
+                    )
+                ]
+            }
 
     instructions = SystemMessage(
         content=(

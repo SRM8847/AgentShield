@@ -337,3 +337,32 @@ Added three regression tests covering schema exposure,
 malformed arguments and deterministic retry termination.
 
 The document access control tests remained successful.
+
+## Phase 9 - Prompt Injection Screening
+
+Introduced a lightweight, deterministic guardrails
+module with text normalization and suspicious
+instruction classification.
+
+Implemented screening at three boundaries:
+
+1. User prompts before model invocation.
+2. Retrieval queries at the API gateway.
+3. Retrieved document titles and content before
+   returning them to the model.
+
+Suspicious documents are excluded from retrieval
+results, while document identifiers and rule names
+remain available for future monitoring.
+
+### Engineering Decision
+
+Rule-based screening was selected initially to reduce
+resource requirements and provide explainable decisions.
+
+The detector is not considered a complete security
+boundary. Authorization, document ACLs and controlled
+tool execution independently restrict agent behavior.
+
+Comprehensive adversarial evaluation will be performed
+during the final security testing phase.

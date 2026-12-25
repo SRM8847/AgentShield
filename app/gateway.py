@@ -6,6 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.auth import Principal, require_principal
 from app.policy import evaluate_policy
+from app.guardrails import screen_text
 
 from app.registry import (
     TOOL_REGISTRY,
@@ -100,6 +101,20 @@ def execute_tool(
                 "reason": "invalid_arguments"
             }
         )
+
+    if request.tool_name == "search_documents":
+
+        screening = screen_text(arguments["query"])
+
+        if screening.blocked:
+            return JSONResponse(
+                status_code=403,
+                content={
+                    "status": "denied",
+                    "reason": "prompt_injection_detected",
+                    "findings": list(screening.findings)
+                }
+            )
 
     decision = evaluate_policy(principal, spec)
 

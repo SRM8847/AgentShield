@@ -4,6 +4,7 @@ from pathlib import Path
 import psycopg
 
 from app.auth import Principal
+from app.guardrails import screen_text
 from app.embeddings import (
     EmbeddingError,
     generate_embeddings,
@@ -12,6 +13,42 @@ from app.embeddings import (
 
 class RetrievalError(RuntimeError):
     pass
+
+
+def screen_documents(rows) -> dict:
+
+    documents = []
+    quarantined = []
+
+    for document_id, title, content in rows:
+
+        screening = screen_text(
+            title + "\\n" + content
+        )
+
+        if screening.blocked:
+
+            quarantined.append({
+                "document_id": document_id,
+                "findings": list(screening.findings)
+            })
+
+            continue
+
+        documents.append({
+            "document_id": document_id,
+            "title": title,
+            "content": content
+        })
+
+    return {
+        "source_trust": "untrusted",
+        "documents": documents,
+        "screening": {
+            "quarantined_count": len(quarantined),
+            "quarantined": quarantined
+        }
+    }
 
 
 def reader_connection():
@@ -70,19 +107,7 @@ def search_documents(
 
                 rows = cur.fetchall()
 
-        documents = [
-            {
-                "document_id": row[0],
-                "title": row[1],
-                "content": row[2]
-            }
-            for row in rows
-        ]
-
-        return {
-            "source_trust": "untrusted",
-            "documents": documents
-        }
+        return screen_documents(rows)
 
     except (EmbeddingError, psycopg.Error, OSError) as exc:
 
