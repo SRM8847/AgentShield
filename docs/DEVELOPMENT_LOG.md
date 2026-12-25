@@ -1334,3 +1334,25 @@ Reviewed the generated CycloneDX software bill
 of materials for preservation as release evidence.
 
 No new runtime dependencies were required.
+
+## Phase 20 - Reproducible Local Installation
+
+Added a local configuration bootstrap utility
+to generate signing keys, database passwords
+and monitoring credentials for new installations.
+
+Implemented exclusive file creation to prevent
+overwriting existing credentials.
+
+Added configuration validation for credential
+ownership, permissions and RSA key consistency.
+
+Validated initialization in a temporary home
+directory without modifying the active runtime.
+
+Documented the dependency installation, database
+initialization, container deployment and monitoring
+startup procedure.
+
+A complete independent clean-machine deployment
+has not yet been verified.

@@ -418,3 +418,17 @@ after successful project publication and verification.
 
 Actual credentials, private signing keys and
 authentication tokens must not be published.
+
+## Phase 20 - Bootstrap Resources
+
+The bootstrap utility creates the existing project
+configuration paths under the user's home directory.
+
+No additional persistent services are required.
+
+Temporary bootstrap validation directories are
+automatically removed when the test exits.
+
+Preserve scripts/bootstrap_local.py and
+docs/INSTALLATION.md so the required local credentials
+and directories can be regenerated after cleanup.
