@@ -1,5 +1,7 @@
 # AgentShield
 
+[![AgentShield CI](https://github.com/SRM8847/AgentShield/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/SRM8847/AgentShield/actions/workflows/ci.yml)
+
 AI Agent Security Gateway and Runtime Protection
 
 AgentShield is an enterprise-oriented AI security
