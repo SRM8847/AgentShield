@@ -622,3 +622,30 @@ a single gateway process. Distributed deployments
 would require coordinated rate limit state.
 
 Added 13 automated rate limiting tests.
+
+## Phase 12C - HTTP Resource Protection
+
+Added ASGI middleware to enforce bounded HTTP request
+body sizes before application processing.
+
+The middleware validates declared content length and
+the actual body received, including chunked requests.
+
+Implemented a bounded concurrency mechanism for
+in-flight gateway requests.
+
+Slow request body reception is rejected with HTTP 408.
+Excessive request size returns HTTP 413, while exhausted
+concurrency capacity returns HTTP 503.
+
+Configured an explicit Ollama HTTP transport timeout
+and controlled handling of model transport failures.
+
+The HTTP timeout does not guarantee cancellation of
+computation already executing within Ollama.
+
+Concurrency limits are local to the gateway process.
+Production deployments would require coordinated
+limits at the infrastructure level.
+
+Added 12 automated resource protection tests.

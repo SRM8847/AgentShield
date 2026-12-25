@@ -8,6 +8,7 @@ from app.auth import Principal, require_principal
 from app.approval_api import router as approval_router
 from app.policy import evaluate_policy
 from app.rate_limit import rate_limited
+from app.request_guard import RequestProtectionMiddleware
 from app.guardrails import screen_text
 from app.dlp import DLPError, redact_text
 
@@ -26,6 +27,14 @@ app = FastAPI(
 
 
 app.include_router(approval_router)
+
+app.add_middleware(
+    RequestProtectionMiddleware,
+    max_body_bytes=16384,
+    max_inflight=8,
+    body_timeout=5.0
+)
+
 
 
 class ToolExecutionRequest(BaseModel):

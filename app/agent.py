@@ -1,5 +1,6 @@
 import argparse
 import json
+import httpx
 
 from langchain_core.messages import (
     AIMessage,
@@ -48,6 +49,13 @@ model = ChatOllama(
     temperature=0,
     num_ctx=2048,
     num_predict=256,
+    client_kwargs={
+        "timeout": httpx.Timeout(
+            60.0,
+            connect=3.0
+        )
+    },
+
 )
 
 def get_model_with_tools():
@@ -194,9 +202,24 @@ def call_model(state: MessagesState):
             ]
         }
 
-    response = get_model_with_tools().invoke(
-        [instructions] + model_messages
-    )
+    try:
+
+        response = get_model_with_tools().invoke(
+            [instructions] + model_messages
+        )
+
+    except httpx.TransportError:
+
+        return {
+            "messages": [
+                AIMessage(
+                    content=(
+                        "Model transport unavailable or timed out. "
+                        "No automatic retry was attempted."
+                    )
+                )
+            ]
+        }
 
     try:
 
