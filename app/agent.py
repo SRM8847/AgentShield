@@ -19,6 +19,13 @@ from langgraph.graph import (
 from langgraph.prebuilt import tools_condition
 
 from app.guardrails import screen_text
+
+from app.runtime import (
+    LIMITS,
+    runtime_limit_response,
+    tool_attempt_count,
+)
+
 from app.dlp import DLPError, redact_message_content
 
 from app.response import (
@@ -76,6 +83,18 @@ def call_model(state: MessagesState):
         }
 
 
+    runtime_response = runtime_limit_response(
+        state["messages"]
+    )
+
+    if runtime_response is not None:
+
+        return {
+            "messages": [
+                AIMessage(content=runtime_response)
+            ]
+        }
+
     latest_user = next(
         (
             message
@@ -92,6 +111,16 @@ def call_model(state: MessagesState):
                 "messages": [
                     AIMessage(
                         content="Only text prompts are supported."
+                    )
+                ]
+            }
+
+        if len(latest_user.content) > LIMITS.max_prompt_characters:
+
+            return {
+                "messages": [
+                    AIMessage(
+                        content="Request blocked: prompt size limit exceeded."
                     )
                 ]
             }
@@ -187,6 +216,8 @@ def execute_tools(state: MessagesState):
 
     approval_boundary_reached = False
 
+    attempts = tool_attempt_count(state["messages"])
+
     for call in last_message.tool_calls:
 
         if approval_boundary_reached:
@@ -196,7 +227,16 @@ def execute_tools(state: MessagesState):
                 "reason": "approval_boundary_reached"
             }
 
+        elif attempts >= LIMITS.max_tool_attempts:
+
+            result = {
+                "status": "denied",
+                "reason": "tool_budget_exceeded"
+            }
+
         else:
+
+            attempts += 1
 
             result = execute_remote_tool(
                 name=call["name"],
@@ -252,7 +292,7 @@ def main():
                 }
             ]
         },
-        config={"recursion_limit": 8},
+        config={"recursion_limit": LIMITS.recursion_limit},
     )
 
     for message in result["messages"]:

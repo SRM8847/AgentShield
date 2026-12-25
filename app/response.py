@@ -118,7 +118,10 @@ def approval_terminal_response(messages) -> str | None:
 
         if (
             isinstance(result, dict)
-            and result.get("reason") == "approval_boundary_reached"
+            and result.get("reason") in (
+                "approval_boundary_reached",
+                "tool_budget_exceeded"
+            )
         ):
             continue
 

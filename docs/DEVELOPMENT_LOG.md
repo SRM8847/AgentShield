@@ -568,3 +568,31 @@ pending approval while ignoring subsequent blocked
 requests.
 
 Added a regression test covering this behavior.
+
+## Phase 12A - Agent Runtime Execution Budgets
+
+Introduced centralized runtime configuration for
+model invocations, remote tool requests, prompt
+size and LangGraph recursion.
+
+Tool budgets are checked before remote invocation,
+including requests generated in the same model batch.
+
+Runtime limits are evaluated within the current
+agent turn. Existing human approval boundaries
+remain effective.
+
+Added automated tests simulating a runaway agent
+that continuously requests additional tool calls.
+
+The limits prevent further model or tool invocations
+once their respective budget is exhausted.
+
+These are agent-side controls. They do not replace
+server-side rate limiting, request size enforcement
+or execution timeout management.
+
+Initial limits were selected for the local
+CPU-based development environment.
+
+Added nine automated runtime protection tests.
