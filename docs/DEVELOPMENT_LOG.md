@@ -1215,3 +1215,37 @@ gateway.
 
 Low-severity static analysis findings remain
 available for review.
+
+## Phase 17E to 17G - Container and Supply Chain Security
+
+Integrated Gitleaks for Git history secret scanning
+and Trivy for application container vulnerability
+analysis.
+
+Scanner images are recorded using immutable image
+digests.
+
+Gitleaks operates on a temporary clone rather than
+mounting ignored development files or credential
+directories into the scanner.
+
+Trivy scans an exported application image archive.
+The Docker socket is not exposed to the scanner.
+
+Container vulnerability reporting includes operating
+system and application package findings.
+
+The container security gate blocks fixable high
+and critical vulnerability findings. Unfixed findings
+remain visible for explicit risk review.
+
+A CycloneDX software bill of materials is generated
+from the application container image.
+
+Temporary scanner input archives and repository
+clones are automatically removed after execution.
+
+Security reports remain outside version control
+pending review and sanitization.
+
+No external deployments or AWS resources are used.

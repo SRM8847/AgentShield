@@ -26,7 +26,7 @@ jobs:
 
     runs-on: ubuntu-24.04
 
-    timeout-minutes: 20
+    timeout-minutes: 40
 
     steps:
 
@@ -75,6 +75,10 @@ jobs:
         run: |
           bash scripts/ci_python_security.sh agentshield-app:ci
 
+      - name: Scan container image and generate SBOM
+        run: |
+          bash scripts/ci_image_security.sh agentshield-app:ci
+
 
   policy-tests:
 
@@ -101,3 +105,24 @@ jobs:
             -v "$PWD/policies:/policies:ro" \
             openpolicyagent/opa@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74 \
             test /policies -v
+
+
+  secret-scanning:
+
+    name: Git history secret scanning
+
+    runs-on: ubuntu-24.04
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout complete repository history
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+
+      - name: Run secret scanning gate
+        run: |
+          bash scripts/ci_gitleaks.sh

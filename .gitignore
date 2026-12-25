@@ -11,3 +11,6 @@ __pycache__/
 # Security tooling and locally generated scanner reports
 .venv-security/
 security/reports/
+
+# Vulnerability scanner database cache
+security/cache/

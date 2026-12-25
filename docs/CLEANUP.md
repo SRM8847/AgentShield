@@ -376,3 +376,22 @@ before removing locally generated reports.
 
 Security tools were not installed globally or
 inside the application virtual environment.
+
+## Phase 17E to 17G - Security Scanner Resources
+
+| Resource | Cleanup |
+|---|---|
+| Gitleaks container image | Remove project scanner image after completion |
+| Trivy container image | Remove project scanner image after completion |
+| Trivy database cache | security/cache/trivy/ |
+| Raw scanner reports | security/reports/ |
+| Temporary Git clone | Automatically removed |
+| Temporary image archive | Automatically removed |
+| Scanner image references | Preserve in repository |
+| Scanner scripts | Preserve in repository |
+
+Export reviewed security reports and the final SBOM
+before removing generated security resources.
+
+Scanner containers are started temporarily with
+automatic removal and are not permanent services.
