@@ -1,0 +1,94 @@
+import os
+
+import httpx
+
+
+GATEWAY_URL = "http://127.0.0.1:8000"
+
+
+def auth_headers():
+
+    token = os.environ.get("AGENTSHIELD_TOKEN")
+
+    if not token:
+        return {}
+
+    return {"Authorization": f"Bearer {token}"}
+
+
+def fetch_tool_schemas() -> list[dict]:
+
+    try:
+        with httpx.Client(
+            base_url=GATEWAY_URL,
+            timeout=5.0,
+            trust_env=False,
+            headers=auth_headers()
+        ) as client:
+
+            response = client.get("/v1/tools")
+
+            response.raise_for_status()
+
+            tools = response.json()["tools"]
+
+            if not isinstance(tools, list):
+                raise ValueError("Invalid tool catalog.")
+
+            return tools
+
+    except (httpx.HTTPError, ValueError, KeyError) as exc:
+        raise RuntimeError(
+            "AgentShield tool catalog is unavailable."
+        ) from exc
+
+
+def execute_remote_tool(
+    name: str,
+    arguments: dict
+) -> dict:
+
+    try:
+        with httpx.Client(
+            base_url=GATEWAY_URL,
+            timeout=5.0,
+            trust_env=False,
+            headers=auth_headers()
+        ) as client:
+
+            response = client.post(
+                "/v1/tools/execute",
+                json={
+                    "tool_name": name,
+                    "arguments": arguments
+                }
+            )
+
+            if response.status_code == 401:
+                return {
+                    "status": "denied",
+                    "reason": "unauthenticated"
+                }
+
+            if response.status_code in (
+                200, 403, 404, 422
+            ):
+                result = response.json()
+
+                if (
+                    isinstance(result, dict)
+                    and result.get("status") in ("ok", "denied")
+                ):
+                    return result
+
+            return {
+                "status": "denied",
+                "reason": "gateway_error"
+            }
+
+    except (httpx.HTTPError, ValueError):
+
+        return {
+            "status": "denied",
+            "reason": "gateway_unavailable"
+        }

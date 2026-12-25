@@ -1,0 +1,133 @@
+import argparse
+import json
+
+from langchain_core.messages import (
+    AIMessage,
+    SystemMessage,
+    ToolMessage,
+)
+
+from langchain_ollama import ChatOllama
+
+from langgraph.graph import (
+    StateGraph,
+    MessagesState,
+    START,
+)
+
+from langgraph.prebuilt import tools_condition
+
+from app.registry import (
+    tool_schemas,
+    dispatch_tool,
+)
+
+
+model = ChatOllama(
+    model="qwen2.5:3b",
+    base_url="http://localhost:11434",
+    temperature=0,
+    num_ctx=2048,
+    num_predict=256,
+)
+
+model_with_tools = model.bind_tools(tool_schemas())
+
+
+def call_model(state: MessagesState):
+
+    instructions = SystemMessage(
+        content=(
+            "You are an IT operations assistant. "
+            "Use registered tools when appropriate. "
+            "Report tool results accurately. "
+            "Do not claim an action succeeded if the "
+            "tool reports that it was denied. "
+            "All service operations are simulations."
+        )
+    )
+
+    response = model_with_tools.invoke(
+        [instructions] + state["messages"]
+    )
+
+    return {"messages": [response]}
+
+
+def execute_tools(state: MessagesState):
+
+    messages = []
+
+    last_message = state["messages"][-1]
+
+    for call in last_message.tool_calls:
+
+        result = dispatch_tool(
+            name=call["name"],
+            arguments=call["args"]
+        )
+
+        messages.append(
+            ToolMessage(
+                content=json.dumps(result),
+                tool_call_id=call["id"],
+                name=call["name"],
+            )
+        )
+
+    return {"messages": messages}
+
+
+workflow = StateGraph(MessagesState)
+
+workflow.add_node("agent", call_model)
+
+workflow.add_node("tools", execute_tools)
+
+workflow.add_edge(START, "agent")
+
+workflow.add_conditional_edges(
+    "agent",
+    tools_condition
+)
+
+workflow.add_edge("tools", "agent")
+
+agent = workflow.compile()
+
+
+def main():
+
+    parser = argparse.ArgumentParser()
+    parser.add_argument("prompt")
+
+    args = parser.parse_args()
+
+    result = agent.invoke(
+        {
+            "messages": [
+                {
+                    "role": "user",
+                    "content": args.prompt
+                }
+            ]
+        },
+        config={"recursion_limit": 8},
+    )
+
+    for message in result["messages"]:
+
+        if isinstance(message, AIMessage):
+
+            if message.tool_calls:
+                print("Tool requested:", message.tool_calls)
+
+            elif message.content:
+                print("Agent:", message.content)
+
+        elif isinstance(message, ToolMessage):
+            print("Tool result:", message.content)
+
+
+if __name__ == "__main__":
+    main()

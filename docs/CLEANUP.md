@@ -1,0 +1,127 @@
+# AgentShield Infrastructure Cleanup
+
+## Objective
+
+Remove project-related runtime infrastructure after
+development is complete while preserving the source
+code, documentation and Git repository.
+
+## Infrastructure Inventory
+
+| Component | Installation method | Cleanup status |
+|---|---|---|
+| Native Docker Engine | APT | Pending |
+| Docker CLI | APT | Pending |
+| containerd.io | APT | Pending |
+| Docker Compose plugin | APT | Pending |
+| Docker Buildx plugin | APT | Pending |
+| Docker APT repository | APT configuration | Pending |
+| Docker signing key | System keyring | Pending |
+| Ollama | Docker container (planned) | Pending |
+| Qwen 2.5 3B model | Docker volume (planned) | Pending |
+
+## Resources to Track
+
+- Docker containers
+- Docker images
+- Docker networks
+- Docker volumes
+- Downloaded LLM models
+- Python virtual environments
+- Project-generated databases and logs
+- Exposed ports
+- System services
+- Additional project-specific packages
+
+## Cleanup Order
+
+1. Preserve source code and documentation.
+2. Export required evaluation results and reports.
+3. Back up any required database or audit records.
+4. Stop AgentShield services.
+5. Remove project containers and networks.
+6. Remove project volumes after backup verification.
+7. Remove unused project-specific images.
+8. Remove project virtual environments.
+9. Uninstall native Docker Engine from Ubuntu.
+10. Remove Docker repository configuration and keys.
+11. Verify resource removal and available storage.
+
+## Safety Rules
+
+- Do not uninstall or unregister Ubuntu WSL.
+- Do not remove Windows Docker Desktop.
+- Preserve the AgentShield Git repository.
+- Do not delete unrelated containers or volumes.
+- Do not remove shared packages without verification.
+- Do not execute system-wide Docker prune commands blindly.
+- Confirm destructive cleanup before execution.
+
+## Phase 2 - Resources Created
+
+| Resource | Identifier |
+|---|---|
+| Compose project | agentshield |
+| Container | agentshield-ollama |
+| Docker image | ollama/ollama:latest |
+| Docker volume | agentshield_ollama_data |
+| LLM model | qwen2.5:3b |
+| Local port | 11434 |
+
+Measured image storage: 8.653 GB.
+Measured model volume storage: 1.93 GB.
+
+Ollama is containerized. There is no native Ollama
+installation to uninstall separately.
+
+Preserve project documentation and configuration
+before removing these runtime resources.
+
+## Phase 3 - Python Development Resources
+
+| Resource | Location |
+|---|---|
+| Python virtual environment | .venv/ |
+| Python packages | Installed inside .venv/ |
+| Dependency manifest | requirements.txt |
+| Resolved dependencies | requirements.lock.txt |
+
+The virtual environment can be removed after project
+completion. Preserve both dependency files so the
+environment can be recreated later.
+
+No global Python packages should be removed without
+checking whether other applications depend on them.
+
+## Phase 5 - API Gateway Resources
+
+| Component | Installation / Runtime |
+|---|---|
+| FastAPI | Project virtual environment |
+| Uvicorn | Project virtual environment |
+| HTTPX | Project virtual environment |
+| Gateway process | Uvicorn |
+| Gateway port | localhost:8000 |
+
+Stop Uvicorn before removing the Python virtual
+environment.
+
+No additional system-wide services were installed
+during this phase.
+
+## Phase 6 - Authentication Resources
+
+| Resource | Location |
+|---|---|
+| PyJWT and cryptography dependencies | .venv/ |
+| Private RSA signing key | ~/.config/agentshield/jwt-private.pem |
+| Public RSA verification key | ~/.config/agentshield/jwt-public.pem |
+| Runtime Bearer token | AGENTSHIELD_TOKEN environment variable |
+
+The private key must never be committed to the repository.
+
+After completing the project, unset the runtime token
+and remove the project-specific key directory after
+confirming that no required deployment depends on it.
+
+Generate fresh keys when recreating the environment.

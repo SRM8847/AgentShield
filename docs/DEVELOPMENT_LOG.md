@@ -1,0 +1,225 @@
+# AgentShield Development Journal
+
+## Project Objective
+
+Build a reusable, cloud-agnostic security gateway that
+controls AI agent interactions with external tools and
+protects against unauthorized actions and data leakage.
+
+## Development Approach
+
+We are building the project incrementally. Each component
+will be implemented and validated before introducing
+additional complexity.
+
+The goal is to understand the engineering decisions,
+not simply integrate multiple technologies.
+
+## Phase 1 - Development Environment
+
+### What I did
+
+Configured Ubuntu 24.04 LTS running on WSL2 as the
+development environment.
+
+Installed the required development packages, Docker
+Engine and Docker Compose.
+
+### Why I chose this approach
+
+WSL2 provides a Linux development environment without
+the additional overhead of a traditional virtual machine.
+
+Docker allows individual project components to remain
+isolated and makes the environment reproducible.
+
+### Hardware Constraints
+
+- Host RAM: 16 GB
+- WSL RAM: approximately 7.6 GiB
+- CPU: Intel Core i5-1230U
+- GPU: Intel Iris Xe
+
+A lightweight local LLM will be used to avoid excessive
+memory consumption and paid model APIs.
+
+### Decisions
+
+- Use Docker Compose instead of Kubernetes initially.
+- Use CPU-based LLM inference.
+- Avoid provisioning real AWS infrastructure.
+- Use simulated tools during development.
+- Perform comprehensive security evaluation after the
+  core gateway is implemented.
+
+### Status
+
+Environment setup completed, as reported by developer.
+
+## Phase 2 - Local LLM Deployment
+
+Deployed Ollama as a Docker container using Docker Compose.
+
+The API is bound to localhost to avoid unnecessary
+network exposure. Model files are stored in a dedicated
+persistent Docker volume.
+
+Selected Qwen 2.5 3B because the development machine
+has limited RAM and no dedicated NVIDIA GPU.
+
+### Validation Results
+
+- Ollama API successfully responded to a test prompt.
+- Container memory consumption: 2.135 GiB.
+- Available WSL memory: 4.8 GiB.
+- Docker image storage: 8.653 GB.
+- Model volume storage: 1.93 GB.
+
+The measurements were acceptable, so I decided to retain
+the existing WSL memory configuration.
+
+CPU performance will be measured during active inference
+in a later evaluation phase.
+
+Status: Completed.
+
+## Phase 3 - Initial AI Agent
+
+Integrated LangChain and LangGraph with the local Ollama
+model to create a tool-enabled AI agent.
+
+The workflow allows the model to decide whether a request
+requires a tool. LangGraph manages the message state and
+returns tool results to the model.
+
+I intentionally started with a harmless simulated service
+status function rather than giving the model access to
+real infrastructure.
+
+### Validation
+
+1. General conversation completed without calling a tool.
+2. The payment API correctly returned degraded status.
+3. The inventory service correctly returned unavailable.
+4. An unknown billing service was handled correctly.
+
+All four initial functional tests passed.
+
+### Security Limitations
+
+The agent currently uses direct tool execution. It has
+no independent authentication, authorization or approval
+mechanism.
+
+The next phase introduces a central tool registry and
+schema validation to establish a controlled execution path.
+
+Status: Completed.
+
+## Phase 4 - Controlled Tool Registry
+
+Replaced the default LangGraph ToolNode with a custom
+execution node and centralized tool registry.
+
+Each tool now has a defined input schema, required
+permission, risk classification and approval requirement.
+
+Pydantic performs independent argument validation before
+the requested function is executed.
+
+### Validation Results
+
+- Eight registry unit tests passed.
+- Payment API status retrieval passed.
+- Service listing passed.
+- Simulated authentication service restart passed.
+
+### Engineering Decision
+
+The registry centralizes tool definitions and execution.
+This provides a consistent location for introducing
+authorization and security controls.
+
+### Current Limitation
+
+Permissions and approval requirements are currently
+metadata. They are not yet enforced.
+
+The next phase introduces a FastAPI gateway to separate
+the agent's execution workflow from the tool backend.
+
+Status: Completed.
+
+## Phase 5 - FastAPI Security Gateway
+
+Separated the AI agent from the tool execution path
+using a local FastAPI gateway.
+
+The agent now obtains tool definitions through HTTP
+and forwards execution requests to the gateway.
+
+Implemented request validation, tool allowlisting,
+temporary high-risk restrictions and fail-closed
+behavior when the gateway is unavailable.
+
+### Validation Results
+
+- All 15 unit tests passed.
+- Gateway health check passed.
+- Service status retrieval passed.
+- Service listing passed.
+- High-risk restart request was denied.
+- Direct API request returned HTTP 403.
+
+### Troubleshooting Note
+
+The cp -n command produced a non-fatal portability
+warning. Future no-overwrite copy operations on this
+Ubuntu environment will use cp --update=none.
+
+### Current Limitations
+
+The gateway does not yet authenticate callers.
+The agent and gateway also share the same local operating
+system environment.
+
+The next phase introduces signed JWT authentication
+and server-side role-based authorization.
+
+Status: Completed.
+
+## Phase 6 - JWT Authentication and RBAC
+
+Implemented asymmetric JWT authentication using RS256
+and server-side role-based access control.
+
+The local development issuer signs short-lived tokens,
+while the gateway verifies token signatures and claims.
+
+### Validation Results
+
+- All 26 automated tests passed.
+- Missing and invalid tokens were rejected.
+- Expired and incorrectly signed tokens were rejected.
+- Viewer read operations were authorized.
+- Viewer restart operations were denied.
+- Administrator read operations returned HTTP 200.
+- Administrator restart operations remained blocked
+  until approval enforcement is implemented.
+- User-supplied role claims could not override RBAC.
+
+### Known Issue
+
+The agent occasionally produced an empty response even
+though the gateway successfully processed the equivalent
+authenticated API request.
+
+The model response and workflow require further debugging.
+
+### Security Considerations
+
+Private signing keys are stored outside the Git
+repository with restricted filesystem permissions.
+
+Status: Gateway authentication and authorization
+validated. Agent response handling investigation pending.
