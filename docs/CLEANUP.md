@@ -289,3 +289,29 @@ containers or volumes.
 
 Preserve the Dockerfile, dependency manifests and
 smoke-test script in the Git repository.
+
+## Phase 15C - Application Runtime Containers
+
+| Resource | Name or location |
+|---|---|
+| Runtime Compose configuration | compose.runtime.yaml |
+| Gateway container | agentshield-gateway |
+| Temporary agent containers | Removed automatically after use |
+| Internal agent network | agentshield_agent_network |
+| Gateway audit directory | ~/.local/state/agentshield/container-gateway |
+| Agent audit directory | ~/.local/state/agentshield/container-agent |
+| Gateway host port | 127.0.0.1:8000 |
+
+Manage the complete application using compose.yaml
+together with compose.runtime.yaml.
+
+Preserve existing PostgreSQL and Ollama volumes during
+development migrations.
+
+At final cleanup, stop the application and monitoring
+projects before deleting their dedicated resources.
+
+Export required audit evidence before removing the
+container-specific audit directories.
+
+No additional persistent credential files were created.

@@ -1,0 +1,159 @@
+services:
+
+  ollama:
+
+    networks:
+      - default
+      - agent_network
+
+
+  gateway:
+
+    image: agentshield-app:dev
+
+    container_name: agentshield-gateway
+
+    environment:
+
+      AGENTSHIELD_OLLAMA_URL: http://ollama:11434
+
+      AGENTSHIELD_OPA_URL: http://opa:8181
+
+      AGENTSHIELD_DB_HOST: postgres
+
+      AGENTSHIELD_DB_PORT: "5432"
+
+      AGENTSHIELD_CONFIG_DIR: /run/agentshield
+
+      AGENTSHIELD_AUDIT_DIR: /var/log/agentshield
+
+    ports:
+      - "127.0.0.1:8000:8000"
+
+    networks:
+      - default
+      - agent_network
+
+    volumes:
+
+      - type: bind
+        source: ${HOME}/.config/agentshield/jwt-public.pem
+        target: /run/agentshield/jwt-public.pem
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ${HOME}/.config/agentshield/db-reader-password
+        target: /run/agentshield/db-reader-password
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ${HOME}/.config/agentshield/db-approval-password
+        target: /run/agentshield/db-approval-password
+        read_only: true
+        bind:
+          create_host_path: false
+
+      - type: bind
+        source: ${HOME}/.local/state/agentshield/container-gateway
+        target: /var/log/agentshield
+        bind:
+          create_host_path: false
+
+    user: "1000:1000"
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 1g
+
+    cpus: 2.0
+
+    pids_limit: 128
+
+    depends_on:
+      - ollama
+      - opa
+      - postgres
+
+    restart: "no"
+
+
+  agent:
+
+    image: agentshield-app:dev
+
+    profiles:
+      - agent
+
+    entrypoint:
+      - python
+      - -m
+      - app.agent
+
+    command: []
+
+    environment:
+
+      AGENTSHIELD_GATEWAY_URL: http://gateway:8000
+
+      AGENTSHIELD_OLLAMA_URL: http://ollama:11434
+
+      AGENTSHIELD_CONFIG_DIR: /run/agentshield
+
+      AGENTSHIELD_AUDIT_DIR: /var/log/agentshield
+
+    networks:
+      - agent_network
+
+    volumes:
+
+      - type: bind
+        source: ${HOME}/.local/state/agentshield/container-agent
+        target: /var/log/agentshield
+        bind:
+          create_host_path: false
+
+    user: "1000:1000"
+
+    read_only: true
+
+    tmpfs:
+      - /tmp:rw,nosuid,nodev,noexec,size=64m
+
+    cap_drop:
+      - ALL
+
+    security_opt:
+      - no-new-privileges:true
+
+    mem_limit: 1g
+
+    cpus: 2.0
+
+    pids_limit: 128
+
+    depends_on:
+      - gateway
+
+    restart: "no"
+
+
+networks:
+
+  agent_network:
+
+    driver: bridge
+
+    internal: true

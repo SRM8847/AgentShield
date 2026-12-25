@@ -893,3 +893,35 @@ unexpected external HTTP requests during DLP.
 
 The bundled suffix data is updated when the
 corresponding dependency is deliberately upgraded.
+
+## Phase 15C - Runtime Workload Isolation
+
+Deployed the gateway and agent using a shared
+application image and separate container workloads.
+
+Added an internal agent-facing Docker network.
+
+The gateway and Ollama are connected to both the
+agent-facing and backend networks.
+
+OPA and PostgreSQL remain on the backend network.
+
+The gateway receives individual read-only mounts
+for its JWT verification key and restricted
+database credentials.
+
+The JWT signing key and database administrator
+credentials remain outside application containers.
+
+The agent receives only its temporary requester
+JWT and a dedicated audit directory.
+
+Applied non-root execution, read-only root
+filesystems, dropped capabilities, process limits
+and bounded temporary storage.
+
+The local backend ports remain loopback-bound for
+host-side provisioning and development.
+
+Docker administrators and the trusted host user
+remain outside the container isolation boundary.
