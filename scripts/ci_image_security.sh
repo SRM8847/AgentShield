@@ -166,4 +166,3 @@ if blocking:
 print("\nContainer security gate: PASSED")
 
 PY
-

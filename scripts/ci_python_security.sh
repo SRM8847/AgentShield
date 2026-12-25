@@ -36,7 +36,7 @@ docker run --rm \
   --network none \
   --entrypoint python \
   "${IMAGE}" \
-  -m pip list --format=json \
+  -c 'import json; from importlib.metadata import distributions; print(json.dumps([{"name": d.metadata["Name"], "version": d.version} for d in distributions()]))' \
   > "${REPORT_DIR}/image-packages.json"
 
 

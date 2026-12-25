@@ -54,6 +54,19 @@ RUN python -m pip install \
 
 RUN python -c "import spacy; spacy.load('en_core_web_sm')"
 
+# Package installation is a build-time responsibility.
+# Remove pip and its bundled libraries from the final
+# runtime filesystem after dependency validation.
+
+RUN /opt/venv/bin/python -m pip uninstall --yes pip \
+    && /usr/local/bin/python -m pip uninstall --yes pip
+
+# Confirm that neither runtime interpreter exposes pip.
+
+RUN /opt/venv/bin/python -c "import importlib.util; raise SystemExit(1 if importlib.util.find_spec('pip') else 0)" \
+    && /usr/local/bin/python -c "import importlib.util; raise SystemExit(1 if importlib.util.find_spec('pip') else 0)"
+
+
 # Copy only application source.
 
 COPY app/ /opt/agentshield/app/

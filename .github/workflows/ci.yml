@@ -45,13 +45,15 @@ jobs:
         run: |
           test "$(docker image inspect agentshield-app:ci --format '{{.Config.User}}')" = "1000:1000"
 
-      - name: Validate installed dependencies
+      - name: Verify runtime package installer removal
         run: |
-          docker run --rm \
-            --network none \
-            --entrypoint python \
-            agentshield-app:ci \
-            -m pip check
+          for interpreter in /opt/venv/bin/python /usr/local/bin/python; do
+            docker run --rm \
+              --network none \
+              --entrypoint "$interpreter" \
+              agentshield-app:ci \
+              -c "import importlib.util; raise SystemExit(1 if importlib.util.find_spec('pip') else 0)"
+          done
 
       - name: Run offline regression tests
         run: |

@@ -1249,3 +1249,43 @@ Security reports remain outside version control
 pending review and sanitization.
 
 No external deployments or AWS resources are used.
+
+### Container Vulnerability and Secret Scanner Remediation
+
+Gitleaks detected a historical private-key pattern
+inside a deliberately fabricated DLP regression fixture.
+
+The historical source was reviewed and confirmed to
+contain synthetic, non-functional key material.
+
+Added a commit-specific fingerprint exception without
+disabling private-key detection or excluding the
+complete test directory.
+
+Trivy identified an outdated setuptools version
+bundled within both pip installations.
+
+Inspection confirmed that the standalone application
+setuptools dependency was already updated.
+
+Rather than editing vendored package metadata or
+suppressing the vulnerability, pip was removed from
+the final runtime filesystem after build-time
+dependency installation and validation.
+
+Updated package inventory collection to use the
+Python standard library instead of runtime pip.
+
+Updated CI checks to verify the absence of the
+package installer in the completed image.
+
+The modified image was subjected to vulnerability
+rescanning and regression testing before being
+promoted to the development gateway.
+
+Unfixed base-image vulnerabilities remain documented
+as residual risks and are not treated as resolved.
+
+Removing packages from the final filesystem does
+not necessarily remove their contents from earlier
+container image layers.

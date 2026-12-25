@@ -24,10 +24,18 @@ git clone \
   "${ROOT}" \
   "${WORK_DIR}/repository"
 
+if [[ -f "${ROOT}/.gitleaksignore" ]]; then
+
+    cp "${ROOT}/.gitleaksignore" \
+       "${WORK_DIR}/repository/.gitleaksignore"
+
+fi
+
 SCAN_EXIT=0
 
 docker run --rm \
   --network none \
+  -w /repository \
   --read-only \
   --cap-drop ALL \
   --security-opt no-new-privileges \
