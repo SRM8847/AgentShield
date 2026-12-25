@@ -110,6 +110,7 @@ Measured results are available in
 - [Threat Model](docs/THREAT_MODEL.md)
 - [AI Security Framework Mapping](docs/SECURITY_MAPPING.md)
 - [Local Installation Guide](docs/INSTALLATION.md)
+- [Proposed AWS Architecture](docs/AWS_ARCHITECTURE.md)
 - [Configuration](docs/CONFIGURATION.md)
 - [Evaluation Results](docs/EVALUATION.md)
 - [Development Log](docs/DEVELOPMENT_LOG.md)

@@ -432,3 +432,29 @@ automatically removed when the test exits.
 Preserve scripts/bootstrap_local.py and
 docs/INSTALLATION.md so the required local credentials
 and directories can be regenerated after cleanup.
+
+## Phase 21 - AWS Architecture Resources
+
+The AWS phase introduced documentation and
+local IAM policy templates only.
+
+No AWS infrastructure was provisioned.
+
+No AWS resources require deletion as a result
+of this phase.
+
+Preserve the infrastructure/aws directory
+and AWS architecture documentation.
+
+## Phase 21 - AWS Architecture Resources
+
+The AWS phase introduced documentation and
+local IAM policy templates only.
+
+No AWS infrastructure was provisioned.
+
+No AWS resources require deletion as a result
+of this phase.
+
+Preserve the infrastructure/aws directory
+and AWS architecture documentation.

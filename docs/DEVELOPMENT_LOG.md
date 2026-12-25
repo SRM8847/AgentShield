@@ -1371,3 +1371,23 @@ Validated the updated Docker Compose configuration.
 
 LLM and embedding model tags remain a documented
 reproducibility limitation.
+
+## Phase 21 - Proposed AWS Architecture
+
+Designed a potential AWS deployment architecture
+using ECS, RDS, Bedrock, Secrets Manager and IAM.
+
+Preserved the separation between infrastructure
+permissions and application authorization.
+
+Created least-privilege policy templates for
+model inference, embedding generation, ECS trust
+and execution-role secret access.
+
+Added local automated policy structure tests.
+
+Documented the application changes required
+for a future AWS migration, including provider
+adapters and vector schema migration.
+
+No AWS resources were created or tested.
