@@ -57,6 +57,10 @@ jobs:
         run: |
           bash scripts/ci_offline.sh agentshield-app:ci
 
+      - name: Run isolated PostgreSQL integration tests
+        run: |
+          bash scripts/ci_postgres.sh agentshield-app:ci
+
 
   policy-tests:
 

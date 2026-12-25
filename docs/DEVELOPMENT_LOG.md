@@ -1100,3 +1100,31 @@ publishing are required by this workflow.
 
 Hosted GitHub Actions execution will be verified
 after the repository is published.
+
+## Phase 17B - Isolated Database Integration Testing
+
+Added a disposable PostgreSQL integration environment
+for testing persistent approval controls.
+
+The CI database uses a digest-pinned image, randomly
+generated credentials, temporary storage and an
+isolated network namespace.
+
+The existing database initialization script and
+migration are reused without accessing development
+credentials or persistent database volumes.
+
+Added a concurrent approval consumption test using
+two independent database connections.
+
+The test verifies that only one concurrent consumer
+can successfully consume an approved operation.
+
+Temporary infrastructure is removed when the runner
+exits, including when a test fails.
+
+Database integration tests are incorporated into the
+GitHub Actions application testing job.
+
+No AWS resources or permanent infrastructure
+were introduced.

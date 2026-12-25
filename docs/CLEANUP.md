@@ -336,3 +336,21 @@ Preserve GitHub Actions workflows, test scripts and
 Dependabot configuration as part of the repository.
 
 No permanent CI service was installed on WSL.
+
+## Phase 17B - Temporary Database Integration Resources
+
+| Resource | Cleanup |
+|---|---|
+| agentshield-ci-db-* containers | Automatically removed by CI runner |
+| CI database storage | Temporary in-memory storage |
+| CI database credentials | Generated per execution |
+| CI application test containers | Automatically removed |
+| Integration test runner | Preserve in repository |
+
+Temporary CI containers can be identified using the
+agentshield.environment=ci Docker label.
+
+No additional persistent database volumes are required.
+
+The original development database remains independent
+of CI integration testing.

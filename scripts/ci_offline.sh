@@ -11,6 +11,7 @@ echo "Application image: ${IMAGE}"
 
 docker run --rm \
   --network none \
+  -e AGENTSHIELD_AUDIT_DIR=/tmp/agentshield-audit \
   --read-only \
   --cap-drop ALL \
   --security-opt no-new-privileges \
