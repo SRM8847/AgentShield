@@ -3,6 +3,8 @@ from pathlib import Path
 
 import jwt
 
+from app.audit import audit_event
+
 from fastapi import Depends, HTTPException
 from fastapi.security import (
     HTTPBearer,
@@ -41,6 +43,14 @@ def load_public_key():
 
 def authentication_error():
 
+    audit_event(
+        "gateway",
+        "authentication",
+        outcome="denied",
+        reason="unauthenticated"
+    )
+
+
     return HTTPException(
         status_code=401,
         detail="Invalid or missing credentials",
@@ -62,6 +72,14 @@ def require_principal(
         public_key = load_public_key()
 
     except OSError:
+
+        audit_event(
+            "gateway",
+            "authentication",
+            outcome="error",
+            reason="authentication_unavailable"
+        )
+
 
         raise HTTPException(
             status_code=503,
@@ -92,6 +110,14 @@ def require_principal(
 
     if role is None:
         raise authentication_error()
+
+    audit_event(
+        "gateway",
+        "authentication",
+        subject=subject,
+        role=role,
+        outcome="ok"
+    )
 
     return Principal(
         subject=subject,

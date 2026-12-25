@@ -7,6 +7,12 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from app.auth import Principal, require_principal
 from app.approval_api import router as approval_router
 from app.policy import evaluate_policy
+
+from app.audit import (
+    audit_event,
+    audit_policy_decision,
+)
+
 from app.rate_limit import rate_limited
 from app.request_guard import RequestProtectionMiddleware
 from app.audit_middleware import AuditMiddleware
@@ -126,6 +132,17 @@ def execute_tool(
         screening = screen_text(arguments["query"])
 
         if screening.blocked:
+
+            audit_event(
+                "gateway",
+                "security_screening",
+                subject=principal.subject,
+                role=principal.role,
+                tool=spec.name,
+                outcome="denied",
+                reason="prompt_injection_detected"
+            )
+
             return JSONResponse(
                 status_code=403,
                 content={
@@ -145,6 +162,17 @@ def execute_tool(
 
         except DLPError:
 
+            audit_event(
+                "gateway",
+                "security_screening",
+                subject=principal.subject,
+                role=principal.role,
+                tool=spec.name,
+                outcome="denied",
+                reason="dlp_unavailable"
+            )
+
+
             return JSONResponse(
                 status_code=503,
                 content={
@@ -154,6 +182,17 @@ def execute_tool(
             )
 
         if dlp_result.count > 0:
+
+            audit_event(
+                "gateway",
+                "security_screening",
+                subject=principal.subject,
+                role=principal.role,
+                tool=spec.name,
+                outcome="denied",
+                reason="sensitive_data_in_query"
+            )
+
 
             return JSONResponse(
                 status_code=403,
@@ -167,6 +206,13 @@ def execute_tool(
             )
 
     decision = evaluate_policy(principal, spec)
+
+    audit_policy_decision(
+        principal,
+        spec,
+        decision
+    )
+
 
     if not decision.available:
         return JSONResponse(
@@ -201,6 +247,16 @@ def execute_tool(
         name=request.tool_name,
         arguments=arguments,
         principal=principal
+    )
+
+    audit_event(
+        "gateway",
+        "tool_outcome",
+        subject=principal.subject,
+        role=principal.role,
+        tool=spec.name,
+        outcome=result.get("status"),
+        reason=result.get("reason")
     )
 
     if result.get("reason") == "retrieval_unavailable":

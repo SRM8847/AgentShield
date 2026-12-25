@@ -103,6 +103,35 @@ METHODS = {
     "OPTIONS"
 }
 
+EVENTS.update({
+    "authentication",
+    "security_screening"
+})
+
+REASONS.update({
+    "authorized",
+    "authentication_unavailable",
+    "approval_granted",
+    "approval_rejected",
+    "approval_store_unavailable",
+    "approval_not_executable",
+    "approval_not_pending_or_expired",
+    "approval_not_found",
+    "self_approval_forbidden",
+    "invalid_approver",
+    "approved_execution_failed"
+})
+
+ACTIONS = {
+    "tool_request",
+    "approval_request",
+    "approval_review",
+    "approval_decide",
+    "approval_consume",
+    "approval_execute"
+}
+
+
 _loggers = {}
 
 _logger_lock = Lock()
@@ -245,8 +274,19 @@ def audit_event(component, event, **fields):
 
         record["run_id"] = run_id
 
+    approval_id = valid_uuid(
+        fields.get("approval_id")
+    )
+
+    if approval_id:
+
+        record["approval_id"] = approval_id
+
     allowed_values = {
         "subject": ROLES,
+        "requester": ROLES,
+        "action": ACTIONS,
+
         "role": ROLES,
         "tool": TOOLS,
         "outcome": OUTCOMES,
@@ -280,3 +320,26 @@ def audit_event(component, event, **fields):
         logging.getLogger(
             "agentshield"
         ).error("Security audit logging unavailable.")
+
+
+def audit_policy_decision(
+    principal,
+    spec,
+    decision,
+    action="tool_request",
+    requester=None,
+    approval_id=None
+):
+
+    audit_event(
+        "gateway",
+        "authorization_decision",
+        subject=principal.subject,
+        role=principal.role,
+        tool=spec.name,
+        action=action,
+        requester=requester,
+        approval_id=approval_id,
+        outcome="ok" if decision.allow else "denied",
+        reason=decision.reason
+    )

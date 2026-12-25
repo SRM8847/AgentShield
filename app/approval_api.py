@@ -24,6 +24,12 @@ from app.auth import (
 
 from app.approvals import ApprovalStore
 from app.policy import evaluate_policy
+
+from app.audit import (
+    audit_event,
+    audit_policy_decision,
+)
+
 from app.rate_limit import rate_limited
 from app.registry import TOOL_REGISTRY, dispatch_tool
 
@@ -111,6 +117,14 @@ def authorize(
     decision = evaluate_policy(
         principal,
         spec,
+        action=action,
+        requester=requester
+    )
+
+    audit_policy_decision(
+        principal,
+        spec,
+        decision,
         action=action,
         requester=requester
     )
@@ -213,6 +227,18 @@ def create_approval(
         arguments
     )
 
+    audit_event(
+        "gateway",
+        "approval_outcome",
+        subject=principal.subject,
+        role=principal.role,
+        tool=spec.name,
+        requester=principal.subject,
+        action="approval_request",
+        approval_id=record["approval_id"],
+        outcome="pending"
+    )
+
     return {
         "status": "approval_required",
         "approval": record
@@ -247,6 +273,18 @@ def review_approval(
         spec,
         "approval_review",
         record["requester"]
+    )
+
+    audit_event(
+        "gateway",
+        "approval_outcome",
+        subject=principal.subject,
+        role=principal.role,
+        tool=spec.name,
+        requester=record["requester"],
+        action="approval_review",
+        approval_id=str(approval_id),
+        outcome="ok"
     )
 
     return {
@@ -295,6 +333,19 @@ def decide_approval(
             status_code=409,
             detail="approval_not_pending_or_expired"
         )
+
+    audit_event(
+        "gateway",
+        "approval_outcome",
+        subject=principal.subject,
+        role=principal.role,
+        tool=spec.name,
+        requester=record["requester"],
+        action="approval_decide",
+        approval_id=str(approval_id),
+        outcome="approved" if request.approve else "denied",
+        reason="approval_granted" if request.approve else "approval_rejected"
+    )
 
     return {
         "status": "approved" if request.approve else "denied",
@@ -381,10 +432,35 @@ def execute_approved_operation(
 
     if not consumed:
 
+        audit_event(
+            "gateway",
+            "approval_outcome",
+            subject=principal.subject,
+            role=principal.role,
+            tool=spec.name,
+            action="approval_consume",
+            approval_id=str(approval_id),
+            outcome="denied",
+            reason="approval_not_executable"
+        )
+
+
         raise HTTPException(
             status_code=409,
             detail="approval_not_executable"
         )
+
+    audit_event(
+        "gateway",
+        "approval_outcome",
+        subject=principal.subject,
+        role=principal.role,
+        tool=spec.name,
+        requester=record["requester"],
+        action="approval_consume",
+        approval_id=str(approval_id),
+        outcome="consumed"
+    )
 
     # The approval is consumed before execution.
     # Never automatically retry a failed operation.
@@ -401,10 +477,35 @@ def execute_approved_operation(
 
         logger.error("Approved tool execution failed.")
 
+        audit_event(
+            "gateway",
+            "approval_outcome",
+            subject=principal.subject,
+            role=principal.role,
+            tool=spec.name,
+            action="approval_execute",
+            approval_id=str(approval_id),
+            outcome="error",
+            reason="approved_execution_failed"
+        )
+
+
         raise HTTPException(
             status_code=500,
             detail="approved_execution_failed"
         ) from None
+
+    audit_event(
+        "gateway",
+        "approval_outcome",
+        subject=principal.subject,
+        role=principal.role,
+        tool=spec.name,
+        requester=record["requester"],
+        action="approval_execute",
+        approval_id=str(approval_id),
+        outcome="ok" if result.get("status") == "ok" else "error"
+    )
 
     if result.get("status") != "ok":
 

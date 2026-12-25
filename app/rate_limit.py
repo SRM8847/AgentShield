@@ -8,6 +8,7 @@ from threading import Lock
 from fastapi import Depends, HTTPException, Request
 
 from app.auth import Principal, require_principal
+from app.audit import audit_event
 
 
 @dataclass(frozen=True)
@@ -128,6 +129,17 @@ def rate_limited(bucket: str):
         )
 
         if retry_after is not None:
+
+            audit_event(
+                "gateway",
+                "runtime_block",
+                subject=principal.subject,
+                role=principal.role,
+                outcome="denied",
+                reason="rate_limit_exceeded",
+                status_code=429
+            )
+
 
             raise HTTPException(
                 status_code=429,

@@ -3,6 +3,7 @@ import asyncio
 from threading import BoundedSemaphore
 
 from fastapi.responses import JSONResponse
+from app.audit import audit_event
 
 
 class RequestTooLarge(Exception):
@@ -37,6 +38,14 @@ class RequestProtectionMiddleware:
         status_code,
         reason
     ):
+
+        audit_event(
+            "gateway",
+            "runtime_block",
+            outcome="denied",
+            reason=reason,
+            status_code=status_code
+        )
 
         response = JSONResponse(
             status_code=status_code,
