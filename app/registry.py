@@ -9,6 +9,11 @@ from pydantic import (
 )
 
 from app.tools import SERVICE_STATUS
+from app.auth import Principal
+from app.retrieval import (
+    search_documents,
+    RetrievalError,
+)
 
 
 class ServiceArgs(BaseModel):
@@ -56,6 +61,25 @@ def simulate_restart(service_name: str) -> str:
     )
 
 
+class SearchArgs(BaseModel):
+
+    model_config = ConfigDict(
+        strict=True,
+        extra="forbid"
+    )
+
+    query: str = Field(
+        min_length=3,
+        max_length=256
+    )
+
+    limit: int = Field(
+        default=2,
+        ge=1,
+        le=3
+    )
+
+
 @dataclass(frozen=True)
 class ToolSpec:
     name: str
@@ -65,9 +89,24 @@ class ToolSpec:
     approval_required: bool
     schema: type[BaseModel]
     handler: Callable
+    requires_identity: bool = False
 
 
 TOOL_REGISTRY = {
+    "search_documents": ToolSpec(
+        name="search_documents",
+        description=(
+            "Search authorized internal knowledge base "
+            "documents for relevant operational information."
+        ),
+        permission="document:read",
+        risk="low",
+        approval_required=False,
+        schema=SearchArgs,
+        handler=search_documents,
+        requires_identity=True,
+    ),
+
     "get_service_status": ToolSpec(
         name="get_service_status",
         description="Retrieve a simulated service status.",
@@ -114,7 +153,11 @@ def tool_schemas() -> list[dict]:
     ]
 
 
-def dispatch_tool(name: str, arguments: dict) -> dict:
+def dispatch_tool(
+    name: str,
+    arguments: dict,
+    principal: Principal | None = None
+) -> dict:
 
     spec = TOOL_REGISTRY.get(name)
 
@@ -133,7 +176,33 @@ def dispatch_tool(name: str, arguments: dict) -> dict:
             "reason": "invalid_arguments"
         }
 
-    result = spec.handler(**validated.model_dump())
+    if spec.requires_identity and principal is None:
+        return {
+            "status": "denied",
+            "reason": "identity_required"
+        }
+
+    try:
+
+        if spec.requires_identity:
+
+            result = spec.handler(
+                principal=principal,
+                **validated.model_dump()
+            )
+
+        else:
+
+            result = spec.handler(
+                **validated.model_dump()
+            )
+
+    except RetrievalError:
+
+        return {
+            "status": "denied",
+            "reason": "retrieval_unavailable"
+        }
 
     return {
         "status": "ok",

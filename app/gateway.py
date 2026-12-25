@@ -134,8 +134,15 @@ def execute_tool(
 
     result = dispatch_tool(
         name=request.tool_name,
-        arguments=arguments
+        arguments=arguments,
+        principal=principal
     )
+
+    if result.get("reason") == "retrieval_unavailable":
+        return JSONResponse(
+            status_code=503,
+            content=result
+        )
 
     if result["status"] == "denied":
         return JSONResponse(

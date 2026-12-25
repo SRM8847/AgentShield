@@ -1,50 +1,17 @@
 import json
-import math
 from pathlib import Path
 
-import httpx
 import psycopg
 
 from dotenv import dotenv_values
 from psycopg import sql
 
+from app.embeddings import generate_embeddings
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
-EMBEDDING_MODEL = "all-minilm:l6-v2"
-EMBEDDING_DIMENSIONS = 384
-
 KEY_DIR = Path.home() / ".config" / "agentshield"
-
-
-def generate_embeddings(texts):
-
-    response = httpx.post(
-        "http://127.0.0.1:11434/api/embed",
-        json={
-            "model": EMBEDDING_MODEL,
-            "input": texts
-        },
-        timeout=90.0,
-        trust_env=False
-    )
-
-    response.raise_for_status()
-
-    vectors = response.json()["embeddings"]
-
-    if len(vectors) != len(texts):
-        raise ValueError("Unexpected embedding count.")
-
-    for vector in vectors:
-
-        if len(vector) != EMBEDDING_DIMENSIONS:
-            raise ValueError("Unexpected embedding dimensions.")
-
-        if not all(math.isfinite(value) for value in vector):
-            raise ValueError("Invalid embedding values.")
-
-    return vectors
 
 
 def main():
@@ -70,7 +37,7 @@ def main():
 
     print("Generating document embeddings...")
 
-    vectors = generate_embeddings(texts)
+    vectors = generate_embeddings(texts, timeout=90.0)
 
     with psycopg.connect(
         host="127.0.0.1",

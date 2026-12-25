@@ -9,12 +9,14 @@ default decision := {
 
 role_permissions := {
     "viewer": [
-        "service:read"
+        "service:read",
+        "document:read"
     ],
 
     "admin": [
         "service:read",
-        "service:restart"
+        "service:restart",
+        "document:read"
     ]
 }
 
@@ -35,7 +37,7 @@ decision := {
     "reason": "authorized"
 } if {
     has_permission
-    input.tool.permission == "service:read"
+    input.tool.permission in {"service:read", "document:read"}
     input.tool.risk == "low"
     input.tool.approval_required == false
 }

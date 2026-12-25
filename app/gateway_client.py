@@ -51,7 +51,7 @@ def execute_remote_tool(
     try:
         with httpx.Client(
             base_url=GATEWAY_URL,
-            timeout=5.0,
+            timeout=httpx.Timeout(30.0, connect=2.0),
             trust_env=False,
             headers=auth_headers()
         ) as client:

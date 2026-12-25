@@ -102,7 +102,7 @@ class TestGateway(unittest.TestCase):
         )
 
         self.assertEqual(response.status_code, 200)
-        self.assertEqual(len(response.json()["tools"]), 3)
+        self.assertEqual(len(response.json()["tools"]), 4)
 
     def test_viewer_read(self):
 
@@ -343,6 +343,69 @@ class TestGateway(unittest.TestCase):
         self.assertEqual(response.status_code, 403)
 
         mock_dispatch.assert_not_called()
+
+
+    @patch("app.gateway.dispatch_tool")
+    def test_retrieval_uses_verified_identity(
+        self, mock_dispatch
+    ):
+
+        mock_dispatch.return_value = {
+            "status": "ok",
+            "tool": "search_documents",
+            "result": {"documents": []}
+        }
+
+        response = client.post(
+            "/v1/tools/execute",
+            headers=self.headers(
+                subject="viewer",
+                role="admin"
+            ),
+            json={
+                "tool_name": "search_documents",
+                "arguments": {
+                    "query": "Administrator recovery"
+                }
+            }
+        )
+
+        self.assertEqual(response.status_code, 200)
+
+        principal = mock_dispatch.call_args.kwargs[
+            "principal"
+        ]
+
+        self.assertEqual(principal.role, "viewer")
+
+    def test_retrieval_rejects_role_argument(self):
+
+        response = self.execute(
+            "search_documents",
+            {
+                "query": "Administrator recovery",
+                "role": "admin"
+            }
+        )
+
+        self.assertEqual(response.status_code, 422)
+
+    @patch("app.gateway.dispatch_tool")
+    def test_retrieval_failure_response(
+        self, mock_dispatch
+    ):
+
+        mock_dispatch.return_value = {
+            "status": "denied",
+            "reason": "retrieval_unavailable"
+        }
+
+        response = self.execute(
+            "search_documents",
+            {"query": "Authentication incident"}
+        )
+
+        self.assertEqual(response.status_code, 503)
 
 
 if __name__ == "__main__":

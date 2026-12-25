@@ -289,3 +289,29 @@ application role to reduce unnecessary privileges.
 
 Document-level authorization will be implemented before
 connecting this knowledge base to the AI agent.
+
+## Phase 8B - Identity-Aware Secure Retrieval
+
+Implemented document retrieval using vector similarity
+search and role-based document access metadata.
+
+The gateway passes authenticated identity context
+directly to the retrieval handler. Identity values
+cannot be supplied through LLM-generated arguments.
+
+Document access filtering is applied inside the SQL query
+prior to producing ranked retrieval results.
+
+Added deterministic security tests using the embedding
+of the restricted document to verify that unauthorized
+callers cannot retrieve it even with an exact vector match.
+
+Retrieved documents are marked as untrusted reference
+data before being returned to the model.
+
+The application uses a read-only database role.
+Document filtering is enforced by trusted gateway code;
+the database reader itself is not isolated per user.
+
+Full prompt injection screening is planned for the
+next development phase.

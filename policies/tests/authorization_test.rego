@@ -68,3 +68,27 @@ test_missing_metadata_denied if {
     result := decision with input as {}
     result.allow == false
 }
+
+test_viewer_document_access if {
+    req := make_request(
+        "viewer", "document:read", "low", false
+    )
+    result := decision with input as req
+    result.allow == true
+}
+
+test_admin_document_access if {
+    req := make_request(
+        "admin", "document:read", "low", false
+    )
+    result := decision with input as req
+    result.allow == true
+}
+
+test_unknown_role_document_access_denied if {
+    req := make_request(
+        "unknown", "document:read", "low", false
+    )
+    result := decision with input as req
+    result.allow == false
+}
