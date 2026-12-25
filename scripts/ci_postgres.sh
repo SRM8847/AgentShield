@@ -191,6 +191,39 @@ try:
         check=True,
     )
 
+    import psycopg
+
+    with psycopg.connect(
+        host="127.0.0.1",
+        port=55432,
+        user="postgres",
+        dbname="agentshield",
+        password=admin_password,
+        connect_timeout=5,
+    ) as conn:
+
+        with conn.cursor() as cur:
+
+            migration = (
+                working_dir
+                / "migrations"
+                / "002_documents.sql"
+            ).read_text()
+
+            cur.execute(migration)
+
+            cur.execute(
+                "SELECT COUNT(*) FROM documents"
+            )
+
+            count = cur.fetchone()[0]
+
+            assert count == 0, (
+                "Expected an empty CI documents table."
+            )
+
+    print("Document schema initialized without embeddings.")
+
 finally:
 
     dotenv_path.unlink(missing_ok=True)

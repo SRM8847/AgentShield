@@ -50,19 +50,13 @@ def main():
 
         with conn.cursor() as cur:
 
-            cur.execute(
-                "CREATE EXTENSION IF NOT EXISTS vector"
-            )
+            migration = (
+                ROOT
+                / "migrations"
+                / "002_documents.sql"
+            ).read_text()
 
-            cur.execute("""
-                CREATE TABLE IF NOT EXISTS documents (
-                    document_id TEXT PRIMARY KEY,
-                    title TEXT NOT NULL,
-                    content TEXT NOT NULL,
-                    allowed_roles TEXT[] NOT NULL,
-                    embedding VECTOR(384) NOT NULL
-                )
-            """)
+            cur.execute(migration)
 
             for doc, vector in zip(documents, vectors):
 

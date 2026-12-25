@@ -1128,3 +1128,33 @@ GitHub Actions application testing job.
 
 No AWS resources or permanent infrastructure
 were introduced.
+
+### Phase 17B - CI Database Initialization Correction
+
+The initial PostgreSQL integration run passed ten
+approval tests but failed the database permission
+test because the documents table was absent.
+
+The permission test correctly verifies that the
+approval writer cannot access the document table.
+
+The temporary database initially initialized only
+the approval schema, while the development database
+contained both application schemas.
+
+Extracted the document schema into a reusable SQL
+migration and updated document ingestion to consume
+the same definition.
+
+The CI database now initializes the real document
+schema without generating embeddings or inserting
+documents.
+
+No existing authorization rules or privilege
+assertions were weakened to resolve the failure.
+
+This separates database schema provisioning from
+document ingestion and model inference.
+
+The original development database and stored
+embeddings were not modified during CI testing.
