@@ -1417,3 +1417,29 @@ the AWS provider locally.
 
 The provider working directory is excluded from
 Git while the provider lock file is preserved.
+
+### IAM and Container Registry Infrastructure
+
+Implemented reusable Terraform modules for
+ECR and workload identity management.
+
+Defined separate ECS task and execution roles
+for the agent and security gateway.
+
+Restricted container retrieval permissions
+to the application repository.
+
+Configured immutable image tags, registry
+encryption and image scanning.
+
+Future Bedrock permissions remain disabled
+until the required application integration
+has been implemented.
+
+Terraform configuration validation passed.
+
+All twelve mocked networking, identity and
+registry tests passed.
+
+No AWS API operations or resource deployments
+were performed.
