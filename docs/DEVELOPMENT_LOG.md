@@ -474,3 +474,55 @@ Added 17 Rego tests and three Python policy client tests.
 
 The local identity issuer remains a development
 simulation rather than a production identity provider.
+
+## Phase 11B.2 - Human Approval API
+
+Implemented a dedicated FastAPI router for the
+human approval workflow.
+
+Administrators can request and execute approved
+operations. Independent approvers are responsible
+for reviewing and deciding on those requests.
+
+Approval execution uses the stored operation
+arguments rather than new request arguments.
+
+Current authorization is checked before atomic
+approval consumption. Failed or unavailable
+security dependencies prevent execution.
+
+Approval consumption occurs before tool execution
+to prevent replay. Failed executions are not
+automatically retried.
+
+Added 15 automated approval API tests, alongside
+live testing against PostgreSQL and OPA.
+
+All privileged operations remain simulated.
+No real production or AWS resources were modified.
+
+## Phase 11B.2 - Human Approval API
+
+Implemented a dedicated FastAPI router for the
+human approval workflow.
+
+Administrators can request and execute approved
+operations. Independent approvers are responsible
+for reviewing and deciding on those requests.
+
+Approval execution uses the stored operation
+arguments rather than new request arguments.
+
+Current authorization is checked before atomic
+approval consumption. Failed or unavailable
+security dependencies prevent execution.
+
+Approval consumption occurs before tool execution
+to prevent replay. Failed executions are not
+automatically retried.
+
+Added 15 automated approval API tests, alongside
+live testing against PostgreSQL and OPA.
+
+All privileged operations remain simulated.
+No real production or AWS resources were modified.

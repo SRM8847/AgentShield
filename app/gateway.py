@@ -5,6 +5,7 @@ from fastapi.exceptions import RequestValidationError
 from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.auth import Principal, require_principal
+from app.approval_api import router as approval_router
 from app.policy import evaluate_policy
 from app.guardrails import screen_text
 from app.dlp import DLPError, redact_text
@@ -21,6 +22,9 @@ app = FastAPI(
     version="0.1.0",
     description="Controlled execution gateway for AI agents.",
 )
+
+
+app.include_router(approval_router)
 
 
 class ToolExecutionRequest(BaseModel):
