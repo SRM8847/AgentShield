@@ -366,3 +366,18 @@ tool execution independently restrict agent behavior.
 
 Comprehensive adversarial evaluation will be performed
 during the final security testing phase.
+
+### Phase 9 - Document Screening Bug Fix
+
+Initial testing revealed that prompt injection screening
+successfully detected suspicious document titles but
+missed a suspicious pattern in document content.
+
+Corrected the document title and content separator to
+ensure proper text normalization and pattern matching.
+
+Added a regression test covering instructions that span
+the boundary between document titles and content.
+
+The incident reinforced the importance of testing every
+untrusted input boundary independently.

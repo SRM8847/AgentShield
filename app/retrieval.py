@@ -23,7 +23,7 @@ def screen_documents(rows) -> dict:
     for document_id, title, content in rows:
 
         screening = screen_text(
-            title + "\\n" + content
+            " ".join((title, content))
         )
 
         if screening.blocked:
