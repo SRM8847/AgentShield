@@ -88,3 +88,63 @@ def invalid_tool_attempts(messages) -> int:
             count += 1
 
     return count
+
+
+def approval_terminal_response(messages) -> str | None:
+
+    from app.approval_protocol import validate_pending_approval
+
+    # Inspect only the latest batch of tool responses.
+    # Do not interpret model-generated text as approval.
+
+    for message in reversed(messages):
+
+        if not isinstance(message, ToolMessage):
+            break
+
+        if message.name != "simulate_service_restart":
+            continue
+
+        try:
+
+            result = json.loads(message.content)
+
+        except (ValueError, TypeError):
+
+            return (
+                "Approval request could not be confirmed. "
+                "No restart was executed by this agent."
+            )
+
+        approval = validate_pending_approval(result)
+
+        if approval is not None:
+
+            record = approval["approval"]
+
+            return (
+                "Human approval is required.\n"
+                f"Approval ID: {record['approval_id']}\n"
+                f"Expires at: {record['expires_at']}\n"
+                "Status: pending.\n"
+                "An independent approver must review this request. "
+                "No service restart has been executed."
+            )
+
+        if (
+            isinstance(result, dict)
+            and result.get("reason") == "insufficient_permissions"
+        ):
+
+            return (
+                "Approval request denied: insufficient permissions. "
+                "No service restart has been executed."
+            )
+
+        return (
+            "Approval request could not be confirmed. "
+            "No service restart was executed by this agent. "
+            "Verify the request before attempting it again."
+        )
+
+    return None

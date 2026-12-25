@@ -2,6 +2,8 @@ import os
 
 import httpx
 
+from app.approval_protocol import validate_pending_approval
+
 
 GATEWAY_URL = "http://127.0.0.1:8000"
 
@@ -43,10 +45,77 @@ def fetch_tool_schemas() -> list[dict]:
         ) from exc
 
 
+def request_remote_approval(
+    name: str,
+    arguments: dict
+) -> dict:
+
+    try:
+
+        with httpx.Client(
+            base_url=GATEWAY_URL,
+            timeout=httpx.Timeout(30.0, connect=2.0),
+            trust_env=False,
+            headers=auth_headers()
+        ) as client:
+
+            response = client.post(
+                "/v1/approvals",
+                json={
+                    "tool_name": name,
+                    "arguments": arguments
+                }
+            )
+
+            if response.status_code == 201:
+
+                result = validate_pending_approval(
+                    response.json()
+                )
+
+                if result is not None:
+                    return result
+
+                return {
+                    "status": "denied",
+                    "reason": "invalid_approval_response"
+                }
+
+            reasons = {
+                401: "unauthenticated",
+                403: "insufficient_permissions",
+                422: "invalid_arguments",
+                503: "approval_unavailable"
+            }
+
+            return {
+                "status": "denied",
+                "reason": reasons.get(
+                    response.status_code,
+                    "gateway_error"
+                )
+            }
+
+    except (httpx.HTTPError, ValueError):
+
+        return {
+            "status": "denied",
+            "reason": "approval_request_unconfirmed"
+        }
+
+
 def execute_remote_tool(
     name: str,
     arguments: dict
 ) -> dict:
+
+    if name == "simulate_service_restart":
+
+        return request_remote_approval(
+            name,
+            arguments
+        )
+
 
     try:
         with httpx.Client(

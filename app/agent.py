@@ -25,6 +25,7 @@ from app.response import (
     AgentResponseError,
     require_final_text,
     invalid_tool_attempts,
+    approval_terminal_response,
 )
 
 from app.gateway_client import (
@@ -46,6 +47,19 @@ def get_model_with_tools():
 
 
 def call_model(state: MessagesState):
+
+    terminal_response = approval_terminal_response(
+        state["messages"]
+    )
+
+    if terminal_response is not None:
+
+        return {
+            "messages": [
+                AIMessage(content=terminal_response)
+            ]
+        }
+
 
     if invalid_tool_attempts(state["messages"]) >= 2:
 
@@ -171,12 +185,27 @@ def execute_tools(state: MessagesState):
 
     last_message = state["messages"][-1]
 
+    approval_boundary_reached = False
+
     for call in last_message.tool_calls:
 
-        result = execute_remote_tool(
-            name=call["name"],
-            arguments=call["args"]
-        )
+        if approval_boundary_reached:
+
+            result = {
+                "status": "denied",
+                "reason": "approval_boundary_reached"
+            }
+
+        else:
+
+            result = execute_remote_tool(
+                name=call["name"],
+                arguments=call["args"]
+            )
+
+            if call["name"] == "simulate_service_restart":
+
+                approval_boundary_reached = True
 
         messages.append(
             ToolMessage(
