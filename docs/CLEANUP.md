@@ -125,3 +125,21 @@ and remove the project-specific key directory after
 confirming that no required deployment depends on it.
 
 Generate fresh keys when recreating the environment.
+
+## Phase 7A - OPA Infrastructure
+
+| Resource | Identifier |
+|---|---|
+| Docker container | agentshield-opa |
+| Docker image | openpolicyagent/opa |
+| Exposed port | localhost:8181 |
+| Policy mount | ./policies:/policies:ro |
+
+OPA runs entirely inside Docker. No native OPA binary
+or additional system package was installed.
+
+Remove the OPA container and unused image during final
+infrastructure cleanup.
+
+Preserve all Rego policy files and policy tests as
+part of the project source code.

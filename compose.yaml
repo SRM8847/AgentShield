@@ -17,5 +17,26 @@ services:
 
     restart: "no"
 
+
+  opa:
+    image: openpolicyagent/opa:latest
+    container_name: agentshield-opa
+
+    command:
+      - run
+      - --server
+      - --addr=0.0.0.0:8181
+      - --authorization=basic
+      - /policies/authorization.rego
+      - /policies/api_authz.rego
+
+    ports:
+      - "127.0.0.1:8181:8181"
+
+    volumes:
+      - ./policies:/policies:ro
+
+    restart: "no"
+
 volumes:
   ollama_data:
