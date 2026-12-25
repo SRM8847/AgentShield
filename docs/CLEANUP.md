@@ -315,3 +315,24 @@ Export required audit evidence before removing the
 container-specific audit directories.
 
 No additional persistent credential files were created.
+
+## Phase 17A - Continuous Integration Resources
+
+| Resource | Location |
+|---|---|
+| CI application image | agentshield-app:ci |
+| Additional Docker build cache | Docker-managed |
+| GitHub Actions workflow | .github/workflows/ci.yml |
+| Offline regression runner | scripts/ci_offline.sh |
+| Dependabot configuration | .github/dependabot.yml |
+
+The local CI image and project-related Docker build
+cache can be removed during final cleanup.
+
+Temporary test containers are automatically removed
+after execution.
+
+Preserve GitHub Actions workflows, test scripts and
+Dependabot configuration as part of the repository.
+
+No permanent CI service was installed on WSL.

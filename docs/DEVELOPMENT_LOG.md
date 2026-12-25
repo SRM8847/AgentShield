@@ -1068,3 +1068,35 @@ throughput or concurrent load capacity.
 
 No additional infrastructure or dependencies
 were installed.
+
+## Phase 17A - Continuous Integration
+
+Introduced a GitHub Actions workflow for application
+regression testing and independent OPA policy testing.
+
+Created a reusable offline test runner so developers
+can reproduce selected CI checks locally using the
+same application container image.
+
+The test container runs without network connectivity,
+Linux capabilities or access to local credentials.
+
+The workflow uses restricted repository permissions,
+commit-pinned actions, explicit job timeouts and
+concurrency control.
+
+A fresh application image is built during CI and
+checked to confirm that its configured user remains
+non-root.
+
+Database integration tests and application security
+scanners will be introduced in subsequent stages.
+
+Dependabot configuration was added to support
+reviewed dependency maintenance.
+
+No AWS credentials, external deployments or registry
+publishing are required by this workflow.
+
+Hosted GitHub Actions execution will be verified
+after the repository is published.

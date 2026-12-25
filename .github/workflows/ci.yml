@@ -1,0 +1,85 @@
+name: AgentShield CI
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+
+  application-tests:
+
+    name: Application regression tests
+
+    runs-on: ubuntu-24.04
+
+    timeout-minutes: 20
+
+    steps:
+
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build application image
+        run: |
+          docker build \
+            -t agentshield-app:ci \
+            .
+
+      - name: Verify non-root image
+        run: |
+          test "$(docker image inspect agentshield-app:ci --format '{{.Config.User}}')" = "1000:1000"
+
+      - name: Validate installed dependencies
+        run: |
+          docker run --rm \
+            --network none \
+            --entrypoint python \
+            agentshield-app:ci \
+            -m pip check
+
+      - name: Run offline regression tests
+        run: |
+          bash scripts/ci_offline.sh agentshield-app:ci
+
+
+  policy-tests:
+
+    name: OPA authorization policy tests
+
+    runs-on: ubuntu-24.04
+
+    timeout-minutes: 10
+
+    steps:
+
+      - name: Checkout source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Execute Rego tests
+        run: |
+          docker run --rm \
+            --network none \
+            --read-only \
+            --cap-drop ALL \
+            --security-opt no-new-privileges \
+            -v "$PWD/policies:/policies:ro" \
+            openpolicyagent/opa@sha256:012b67c82077e3cefb3e461a619d76f02edc1ecac8bb6c5eb1488946ecf92b74 \
+            test /policies -v
