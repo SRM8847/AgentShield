@@ -949,3 +949,29 @@ Added seven Python tests and six Rego tests.
 The local issuer simulates separate identities.
 Production identity issuance and credential delivery
 would require a trusted external identity provider.
+
+## Phase 15E - Runtime Security Verification
+
+Created a reusable verification script for the
+containerized AgentShield deployment.
+
+Verified non-root execution, effective capabilities,
+privilege restrictions and read-only root filesystems.
+
+Validated individual credential mounts and confirmed
+that the agent does not receive database credentials
+or JWT signing keys.
+
+Verified backend network isolation using both
+service names and direct backend IP addresses.
+
+Tested the complete delegated approval workflow,
+including rejection of agent execution after approval
+and successful execution by a human administrator.
+
+Validated single-use approval consumption and
+continued Prometheus monitoring.
+
+These checks establish the intended local workload
+security boundaries but do not constitute a complete
+container security penetration test.
