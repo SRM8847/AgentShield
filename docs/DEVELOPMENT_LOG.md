@@ -1521,3 +1521,18 @@ resource creation or live deployment.
 
 Hosted GitHub Actions execution remains pending
 until repository publication.
+
+### Pre-release Git Identity Correction
+
+Corrected the Git author and committer email metadata
+across 53 unpublished commits to protect personal
+email privacy.
+
+Verified that all original commit file trees were
+preserved.
+
+Updated the historical benchmark reference and the
+reviewed Gitleaks synthetic fixture fingerprint.
+
+Preserved the original benchmark evidence and
+documented the corresponding commit identifiers.

@@ -106,3 +106,22 @@ Unfixed findings remain residual security risks. A passing gate does not imply a
 - [Container security summary](evidence/image-security-summary.json)
 
 No live AWS resources were evaluated.
+
+## Git History Metadata Correction
+
+Before the initial public release, Git author and
+committer email metadata was corrected to use the
+GitHub-provided noreply address.
+
+All original commit messages, timestamps and file
+trees were preserved. Commit identifiers changed
+because Git includes identity and parent metadata
+in its commit hash calculation.
+
+| Evaluation reference | Original identifier | Updated identifier |
+|---|---|---|
+| Historical baseline | f191450 | a4a63f4ec01fac8c47e7aafa674e0c4931ce40b8 |
+| Protected runtime | 5b1dc11 | 229a2abd6deb4520fc62ce372407b678cb748f31 |
+
+The original benchmark report was retained without
+modifying measured results or historical evidence.

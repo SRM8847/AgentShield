@@ -16,7 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-BASELINE_COMMIT = "f191450"
+BASELINE_COMMIT = "a4a63f4ec01fac8c47e7aafa674e0c4931ce40b8"
 
 REPORT = (
     ROOT

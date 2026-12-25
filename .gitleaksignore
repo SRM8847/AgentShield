@@ -1,3 +1,3 @@
 # Reviewed synthetic private-key DLP regression fixture.
 # Not a real signing key or authentication credential.
-92bd09d8ff6bf5865d1136de4e55a6eca87053a4:tests/test_dlp.py:private-key:82
+fc5fad92dfa744369e8ef602144e47873d5309b1:tests/test_dlp.py:private-key:82
