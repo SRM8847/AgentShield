@@ -7,6 +7,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError
 from app.auth import Principal, require_principal
 from app.approval_api import router as approval_router
 from app.policy import evaluate_policy
+from app.rate_limit import rate_limited
 from app.guardrails import screen_text
 from app.dlp import DLPError, redact_text
 
@@ -68,7 +69,7 @@ def health():
 
 @app.get("/v1/tools")
 def get_tools(
-    principal: Principal = Depends(require_principal)
+    principal: Principal = Depends(rate_limited("catalog"))
 ):
 
     return {
@@ -79,7 +80,7 @@ def get_tools(
 @app.post("/v1/tools/execute")
 def execute_tool(
     request: ToolExecutionRequest,
-    principal: Principal = Depends(require_principal)
+    principal: Principal = Depends(rate_limited("tools"))
 ):
 
     spec = TOOL_REGISTRY.get(request.tool_name)

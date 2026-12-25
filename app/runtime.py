@@ -63,3 +63,34 @@ def runtime_limit_response(messages) -> str | None:
         )
 
     return None
+
+
+def rate_limit_terminal_response(messages):
+
+    import json
+
+    for message in reversed(messages):
+
+        if not isinstance(message, ToolMessage):
+
+            break
+
+        try:
+
+            result = json.loads(message.content)
+
+        except (ValueError, TypeError):
+
+            continue
+
+        if (
+            isinstance(result, dict)
+            and result.get("reason") == "rate_limit_exceeded"
+        ):
+
+            return (
+                "Agent execution stopped: gateway rate limit "
+                "exceeded. No automatic retry was attempted."
+            )
+
+    return None

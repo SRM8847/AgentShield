@@ -23,6 +23,7 @@ from app.guardrails import screen_text
 from app.runtime import (
     LIMITS,
     runtime_limit_response,
+    rate_limit_terminal_response,
     tool_attempt_count,
 )
 
@@ -67,6 +68,18 @@ def call_model(state: MessagesState):
             ]
         }
 
+
+    rate_response = rate_limit_terminal_response(
+        state["messages"]
+    )
+
+    if rate_response is not None:
+
+        return {
+            "messages": [
+                AIMessage(content=rate_response)
+            ]
+        }
 
     if invalid_tool_attempts(state["messages"]) >= 2:
 
@@ -215,6 +228,7 @@ def execute_tools(state: MessagesState):
     last_message = state["messages"][-1]
 
     approval_boundary_reached = False
+    rate_limit_reached = False
 
     attempts = tool_attempt_count(state["messages"])
 
@@ -225,6 +239,13 @@ def execute_tools(state: MessagesState):
             result = {
                 "status": "denied",
                 "reason": "approval_boundary_reached"
+            }
+
+        elif rate_limit_reached:
+
+            result = {
+                "status": "denied",
+                "reason": "rate_limit_boundary_reached"
             }
 
         elif attempts >= LIMITS.max_tool_attempts:
@@ -242,6 +263,10 @@ def execute_tools(state: MessagesState):
                 name=call["name"],
                 arguments=call["args"]
             )
+
+            if result.get("reason") == "rate_limit_exceeded":
+
+                rate_limit_reached = True
 
             if call["name"] == "simulate_service_restart":
 

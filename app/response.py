@@ -120,10 +120,21 @@ def approval_terminal_response(messages) -> str | None:
             isinstance(result, dict)
             and result.get("reason") in (
                 "approval_boundary_reached",
-                "tool_budget_exceeded"
+                "tool_budget_exceeded",
+                "rate_limit_boundary_reached"
             )
         ):
             continue
+
+        if (
+            isinstance(result, dict)
+            and result.get("reason") == "rate_limit_exceeded"
+        ):
+
+            return (
+                "Approval request blocked by gateway rate limiting. "
+                "No automatic retry was attempted."
+            )
 
         approval = validate_pending_approval(result)
 

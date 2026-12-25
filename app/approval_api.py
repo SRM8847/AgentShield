@@ -24,6 +24,7 @@ from app.auth import (
 
 from app.approvals import ApprovalStore
 from app.policy import evaluate_policy
+from app.rate_limit import rate_limited
 from app.registry import TOOL_REGISTRY, dispatch_tool
 
 
@@ -178,7 +179,7 @@ def require_owner(
 @router.post("", status_code=201)
 def create_approval(
     request: ApprovalRequest,
-    principal: Principal = Depends(require_principal)
+    principal: Principal = Depends(rate_limited("approval_create"))
 ):
 
     require_role(principal, {"admin"})
@@ -221,7 +222,7 @@ def create_approval(
 @router.get("/{approval_id}")
 def review_approval(
     approval_id: UUID,
-    principal: Principal = Depends(require_principal)
+    principal: Principal = Depends(rate_limited("approval_review"))
 ):
 
     require_role(principal, {"admin", "approver"})
@@ -258,7 +259,7 @@ def review_approval(
 def decide_approval(
     approval_id: UUID,
     request: ApprovalDecision,
-    principal: Principal = Depends(require_principal)
+    principal: Principal = Depends(rate_limited("approval_action"))
 ):
 
     require_role(principal, {"approver"})
@@ -305,7 +306,7 @@ def decide_approval(
 def execute_approved_operation(
     approval_id: UUID,
     request: ExecutionRequest | None = None,
-    principal: Principal = Depends(require_principal)
+    principal: Principal = Depends(rate_limited("approval_action"))
 ):
 
     require_role(principal, {"admin"})

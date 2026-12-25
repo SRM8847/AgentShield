@@ -85,6 +85,7 @@ def request_remote_approval(
                 401: "unauthenticated",
                 403: "insufficient_permissions",
                 422: "invalid_arguments",
+                429: "rate_limit_exceeded",
                 503: "approval_unavailable"
             }
 
@@ -132,6 +133,13 @@ def execute_remote_tool(
                     "arguments": arguments
                 }
             )
+
+            if response.status_code == 429:
+
+                return {
+                    "status": "denied",
+                    "reason": "rate_limit_exceeded"
+                }
 
             if response.status_code == 401:
                 return {

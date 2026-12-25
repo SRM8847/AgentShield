@@ -596,3 +596,29 @@ Initial limits were selected for the local
 CPU-based development environment.
 
 Added nine automated runtime protection tests.
+
+## Phase 12B - Server-Side Rate Limiting
+
+Implemented a thread-safe sliding window rate limiter
+for authenticated gateway requests.
+
+Applied a shared per-identity request limit alongside
+separate endpoint category limits.
+
+Protected tool execution, tool discovery, approval
+creation, approval review and approval decisions.
+
+Rate limit violations return HTTP 429 with a
+Retry-After response header.
+
+The agent stops after receiving rate limit errors
+rather than automatically retrying requests.
+
+Added automated tests for window expiry, identity
+isolation, concurrent requests and API enforcement.
+
+The current in-memory implementation is intended for
+a single gateway process. Distributed deployments
+would require coordinated rate limit state.
+
+Added 13 automated rate limiting tests.
