@@ -1,11 +1,12 @@
 import os
 
 import httpx
+from app.config import SETTINGS
 
 from app.approval_protocol import validate_pending_approval
 
 
-GATEWAY_URL = "http://127.0.0.1:8000"
+GATEWAY_URL = SETTINGS.gateway_url
 
 
 def auth_headers():

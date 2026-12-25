@@ -4,6 +4,7 @@ from pathlib import Path
 import jwt
 
 from app.audit import audit_event
+from app.config import SETTINGS
 
 from fastapi import Depends, HTTPException
 from fastapi.security import (
@@ -12,7 +13,7 @@ from fastapi.security import (
 )
 
 
-KEY_DIR = Path.home() / ".config" / "agentshield"
+KEY_DIR = SETTINGS.config_dir
 
 ISSUER = "agentshield-local-issuer"
 AUDIENCE = "agentshield-gateway"

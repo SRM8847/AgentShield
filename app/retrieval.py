@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 
 import psycopg
+from app.config import SETTINGS
 
 from app.auth import Principal
 from app.guardrails import screen_text
@@ -85,15 +86,12 @@ def screen_documents(rows) -> dict:
 def reader_connection():
 
     password = (
-        Path.home()
-        / ".config"
-        / "agentshield"
-        / "db-reader-password"
+        SETTINGS.config_dir / "db-reader-password"
     ).read_text().strip()
 
     return psycopg.connect(
-        host="127.0.0.1",
-        port=55432,
+        host=SETTINGS.database_host,
+        port=SETTINGS.database_port,
         dbname="agentshield",
         user="agentshield_reader",
         password=password,

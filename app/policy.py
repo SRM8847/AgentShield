@@ -1,15 +1,13 @@
 from dataclasses import dataclass
 
 import httpx
+from app.config import SETTINGS
 
 from app.auth import Principal
 from app.registry import ToolSpec
 
 
-OPA_URL = (
-    "http://127.0.0.1:8181"
-    "/v1/data/agentshield/authz/decision"
-)
+OPA_URL = SETTINGS.opa_decision_url
 
 
 @dataclass(frozen=True)

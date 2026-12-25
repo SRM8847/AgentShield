@@ -1,0 +1,12 @@
+**
+
+!app/
+!app/**
+
+!requirements.txt
+!requirements.lock.txt
+
+!Dockerfile
+
+app/**/__pycache__/
+app/**/*.pyc

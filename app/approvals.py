@@ -2,6 +2,7 @@ from pathlib import Path
 from uuid import UUID, uuid4
 
 import psycopg
+from app.config import SETTINGS
 
 from psycopg.types.json import Jsonb
 
@@ -11,15 +12,12 @@ from app.registry import ServiceArgs
 def approval_connection():
 
     password = (
-        Path.home()
-        / ".config"
-        / "agentshield"
-        / "db-approval-password"
+        SETTINGS.config_dir / "db-approval-password"
     ).read_text().strip()
 
     return psycopg.connect(
-        host="127.0.0.1",
-        port=55432,
+        host=SETTINGS.database_host,
+        port=SETTINGS.database_port,
         dbname="agentshield",
         user="agentshield_approval_writer",
         password=password,

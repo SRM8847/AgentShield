@@ -1,6 +1,7 @@
 import math
 
 import httpx
+from app.config import SETTINGS
 
 
 EMBEDDING_MODEL = "all-minilm:l6-v2"
@@ -16,7 +17,7 @@ def generate_embeddings(texts, timeout=30.0):
     try:
 
         response = httpx.post(
-            "http://127.0.0.1:11434/api/embed",
+            SETTINGS.embedding_url,
             json={
                 "model": EMBEDDING_MODEL,
                 "input": texts

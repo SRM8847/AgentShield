@@ -824,3 +824,26 @@ production traffic.
 
 Alert evaluation is enabled, but external alert
 notification delivery has not been configured.
+
+## Phase 15A - Container-Ready Configuration
+
+Externalized hardcoded service addresses into a
+centralized runtime configuration module.
+
+Local development defaults remain unchanged where
+possible, while container deployments can override
+connection settings through environment variables.
+
+Database credential files and the JWT verification
+key now use the configured credential directory.
+
+Service URLs, database ports and credential paths
+are validated during application startup.
+
+The Docker build context uses a restrictive
+allowlist to exclude unrelated development files.
+
+Added eight automated configuration tests.
+
+The existing host-based application and monitoring
+infrastructure remain available during migration.

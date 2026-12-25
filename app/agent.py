@@ -23,6 +23,7 @@ from langgraph.graph import (
 from langgraph.prebuilt import tools_condition
 
 from app.guardrails import screen_text
+from app.config import SETTINGS
 
 from app.operation_fingerprint import (
     operation_fingerprint,
@@ -55,7 +56,7 @@ from app.gateway_client import (
 
 model = ChatOllama(
     model="qwen2.5:3b",
-    base_url="http://localhost:11434",
+    base_url=SETTINGS.ollama_url,
     temperature=0,
     num_ctx=2048,
     num_predict=256,
