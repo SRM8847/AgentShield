@@ -26,7 +26,7 @@ def make_call(index):
     return {
         "name": "get_service_status",
         "args": {
-            "service_name": "database"
+            "service_name": f"service-{index}"
         },
         "id": f"call-{index}"
     }

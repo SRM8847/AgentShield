@@ -21,10 +21,17 @@ from langgraph.prebuilt import tools_condition
 
 from app.guardrails import screen_text
 
+from app.operation_fingerprint import (
+    operation_fingerprint,
+    previous_operation_fingerprints,
+)
+
+
 from app.runtime import (
     LIMITS,
     runtime_limit_response,
     rate_limit_terminal_response,
+    duplicate_terminal_response,
     tool_attempt_count,
 )
 
@@ -86,6 +93,18 @@ def call_model(state: MessagesState):
         return {
             "messages": [
                 AIMessage(content=rate_response)
+            ]
+        }
+
+    duplicate_response = duplicate_terminal_response(
+        state["messages"]
+    )
+
+    if duplicate_response is not None:
+
+        return {
+            "messages": [
+                AIMessage(content=duplicate_response)
             ]
         }
 
@@ -253,6 +272,13 @@ def execute_tools(state: MessagesState):
     approval_boundary_reached = False
     rate_limit_reached = False
 
+    duplicate_boundary_reached = False
+
+    seen_operations = previous_operation_fingerprints(
+        state["messages"][:-1]
+    )
+
+
     attempts = tool_attempt_count(state["messages"])
 
     for call in last_message.tool_calls:
@@ -271,6 +297,13 @@ def execute_tools(state: MessagesState):
                 "reason": "rate_limit_boundary_reached"
             }
 
+        elif duplicate_boundary_reached:
+
+            result = {
+                "status": "denied",
+                "reason": "duplicate_boundary_reached"
+            }
+
         elif attempts >= LIMITS.max_tool_attempts:
 
             result = {
@@ -280,12 +313,37 @@ def execute_tools(state: MessagesState):
 
         else:
 
-            attempts += 1
-
-            result = execute_remote_tool(
-                name=call["name"],
-                arguments=call["args"]
+            fingerprint = operation_fingerprint(
+                call["name"],
+                call["args"]
             )
+
+            if fingerprint is None:
+
+                result = {
+                    "status": "denied",
+                    "reason": "invalid_arguments"
+                }
+
+            elif fingerprint in seen_operations:
+
+                result = {
+                    "status": "denied",
+                    "reason": "duplicate_tool_request"
+                }
+
+                duplicate_boundary_reached = True
+
+            else:
+
+                seen_operations.add(fingerprint)
+
+                attempts += 1
+
+                result = execute_remote_tool(
+                    name=call["name"],
+                    arguments=call["args"]
+                )
 
             if result.get("reason") == "rate_limit_exceeded":
 

@@ -121,7 +121,9 @@ def approval_terminal_response(messages) -> str | None:
             and result.get("reason") in (
                 "approval_boundary_reached",
                 "tool_budget_exceeded",
-                "rate_limit_boundary_reached"
+                "rate_limit_boundary_reached",
+                "duplicate_boundary_reached",
+                "duplicate_tool_request"
             )
         ):
             continue

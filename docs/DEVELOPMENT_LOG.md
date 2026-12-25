@@ -649,3 +649,32 @@ Production deployments would require coordinated
 limits at the infrastructure level.
 
 Added 12 automated resource protection tests.
+
+## Phase 12D - Duplicate Operation Protection
+
+Implemented deterministic operation fingerprinting
+using canonical JSON and SHA-256.
+
+Fingerprints include the registered tool name and
+its supplied arguments.
+
+Repeated operations within the current agent turn
+are blocked before reaching the gateway.
+
+The agent stops when a duplicate operation is
+detected. Remaining calls in the same batch are
+also prevented from execution.
+
+Fingerprints are not exposed to the language model
+or written to persistent logs.
+
+The original runtime budget tests were updated to
+use distinct simulated operations so that they
+continue testing their intended security controls.
+
+This protection is invocation-scoped duplicate
+suppression rather than distributed idempotency.
+It does not prevent equivalent requests from
+independent clients or later user turns.
+
+Added 11 automated duplicate protection tests.
