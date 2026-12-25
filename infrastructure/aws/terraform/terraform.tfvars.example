@@ -1,0 +1,10 @@
+aws_region  = "ap-south-1"
+environment = "dev"
+project_name = "agentshield"
+
+vpc_cidr = "10.40.0.0/16"
+
+availability_zones = [
+  "ap-south-1a",
+  "ap-south-1b"
+]

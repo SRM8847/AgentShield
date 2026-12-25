@@ -458,3 +458,27 @@ of this phase.
 
 Preserve the infrastructure/aws directory
 and AWS architecture documentation.
+
+## Terraform Development Resources
+
+| Resource | Location |
+|---|---|
+| Terraform package | Installed through APT |
+| HashiCorp repository | /etc/apt/sources.list.d/hashicorp.list |
+| HashiCorp signing key | /usr/share/keyrings/hashicorp-archive-keyring.gpg |
+| Terraform provider files | infrastructure/aws/terraform/.terraform/ |
+| Provider lock file | infrastructure/aws/terraform/.terraform.lock.hcl |
+
+Terraform provider initialization consumed
+approximately 777 MB of local storage.
+
+Remove Terraform and downloaded provider files
+after completion if they are no longer needed.
+
+Preserve Terraform source files, tests and
+the provider lock file.
+
+Do not remove shared HashiCorp repository
+configuration if other installed tools require it.
+
+No AWS resources were created.
