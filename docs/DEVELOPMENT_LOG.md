@@ -554,3 +554,17 @@ termination.
 
 The existing direct execution endpoint continues
 to reject sensitive operations requiring approval.
+
+### Phase 11B - Approval Boundary Follow-up
+
+Identified a response-handling edge case involving
+multiple restart requests within a single tool batch.
+
+Duplicate requests were already blocked, but the
+response handler could report an incorrect outcome.
+
+Updated the handler to preserve the first valid
+pending approval while ignoring subsequent blocked
+requests.
+
+Added a regression test covering this behavior.

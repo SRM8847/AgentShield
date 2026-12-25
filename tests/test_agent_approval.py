@@ -296,5 +296,29 @@ class TestAgentApproval(unittest.TestCase):
         execute.assert_called_once()
 
 
+    def test_duplicate_request_preserves_first_approval(self):
+
+        messages = [
+            ToolMessage(
+                content=json.dumps(self.pending),
+                name="simulate_service_restart",
+                tool_call_id="restart-1"
+            ),
+            ToolMessage(
+                content=json.dumps({
+                    "status": "denied",
+                    "reason": "approval_boundary_reached"
+                }),
+                name="simulate_service_restart",
+                tool_call_id="restart-2"
+            )
+        ]
+
+        result = approval_terminal_response(messages)
+
+        self.assertIn(self.approval_id, result)
+        self.assertIn("Status: pending", result)
+
+
 if __name__ == "__main__":
     unittest.main()

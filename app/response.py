@@ -116,6 +116,12 @@ def approval_terminal_response(messages) -> str | None:
                 "No restart was executed by this agent."
             )
 
+        if (
+            isinstance(result, dict)
+            and result.get("reason") == "approval_boundary_reached"
+        ):
+            continue
+
         approval = validate_pending_approval(result)
 
         if approval is not None:
