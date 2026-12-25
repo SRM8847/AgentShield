@@ -159,3 +159,76 @@ test_unregistered_approval_operation_denied if {
 
     result.allow == false
 }
+
+
+test_agent_admin_can_request_for_human_admin if {
+    result := decision with input as
+        approval_input(
+            "approval_request",
+            "admin",
+            "agent-admin",
+            "admin"
+        )
+
+    result.allow == true
+}
+
+test_agent_admin_cannot_create_self_owned_approval if {
+    result := decision with input as
+        approval_input(
+            "approval_request",
+            "admin",
+            "agent-admin",
+            "agent-admin"
+        )
+
+    result.allow == false
+}
+
+test_agent_admin_cannot_execute_approval if {
+    result := decision with input as
+        approval_input(
+            "approval_execute",
+            "admin",
+            "agent-admin",
+            "admin"
+        )
+
+    result.allow == false
+}
+
+test_agent_admin_cannot_execute_self_owned_approval if {
+    result := decision with input as
+        approval_input(
+            "approval_execute",
+            "admin",
+            "agent-admin",
+            "agent-admin"
+        )
+
+    result.allow == false
+}
+
+test_agent_admin_cannot_review_approval if {
+    result := decision with input as
+        approval_input(
+            "approval_review",
+            "admin",
+            "agent-admin",
+            "admin"
+        )
+
+    result.allow == false
+}
+
+test_agent_viewer_cannot_request_approval if {
+    result := decision with input as
+        approval_input(
+            "approval_request",
+            "viewer",
+            "agent-viewer",
+            "admin"
+        )
+
+    result.allow == false
+}

@@ -20,6 +20,8 @@ from app.auth import (
     Principal,
     require_principal,
     DEMO_SUBJECTS,
+    AGENT_SUBJECTS,
+    APPROVAL_REQUESTERS,
 )
 
 from app.approvals import ApprovalStore
@@ -85,6 +87,16 @@ def require_role(
         raise HTTPException(
             status_code=403,
             detail="insufficient_permissions"
+        )
+
+
+def require_human(principal: Principal):
+
+    if principal.subject in AGENT_SUBJECTS:
+
+        raise HTTPException(
+            status_code=403,
+            detail="human_identity_required"
         )
 
 
@@ -198,6 +210,18 @@ def create_approval(
 
     require_role(principal, {"admin"})
 
+    requester = APPROVAL_REQUESTERS.get(
+        principal.subject
+    )
+
+    if requester is None:
+
+        raise HTTPException(
+            status_code=403,
+            detail="insufficient_permissions"
+        )
+
+
     spec = get_approval_spec(request.tool_name)
 
     try:
@@ -217,12 +241,12 @@ def create_approval(
         principal,
         spec,
         "approval_request",
-        principal.subject
+        requester
     )
 
     record = database_call(
         store.create_request,
-        principal.subject,
+        requester,
         spec.name,
         arguments
     )
@@ -233,7 +257,7 @@ def create_approval(
         subject=principal.subject,
         role=principal.role,
         tool=spec.name,
-        requester=principal.subject,
+        requester=requester,
         action="approval_request",
         approval_id=record["approval_id"],
         outcome="pending"
@@ -250,6 +274,8 @@ def review_approval(
     approval_id: UUID,
     principal: Principal = Depends(rate_limited("approval_review"))
 ):
+
+    require_human(principal)
 
     require_role(principal, {"admin", "approver"})
 
@@ -299,6 +325,8 @@ def decide_approval(
     request: ApprovalDecision,
     principal: Principal = Depends(rate_limited("approval_action"))
 ):
+
+    require_human(principal)
 
     require_role(principal, {"approver"})
 
@@ -359,6 +387,8 @@ def execute_approved_operation(
     request: ExecutionRequest | None = None,
     principal: Principal = Depends(rate_limited("approval_action"))
 ):
+
+    require_human(principal)
 
     require_role(principal, {"admin"})
 

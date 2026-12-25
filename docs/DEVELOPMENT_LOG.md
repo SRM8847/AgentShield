@@ -925,3 +925,27 @@ host-side provisioning and development.
 
 Docker administrators and the trusted host user
 remain outside the container isolation boundary.
+
+## Phase 15D - Independent Agent Workload Identities
+
+Introduced agent-viewer and agent-admin identities
+separate from the existing human subjects.
+
+The agent administrator can request approvals
+through an explicit delegation mapping to the
+human administrator.
+
+Approval review, decisions and execution require
+human identities.
+
+The restrictions are independently enforced by
+FastAPI and OPA authorization policies.
+
+Audit records distinguish the initiating workload
+from the human owner of the requested operation.
+
+Added seven Python tests and six Rego tests.
+
+The local issuer simulates separate identities.
+Production identity issuance and credential delivery
+would require a trusted external identity provider.

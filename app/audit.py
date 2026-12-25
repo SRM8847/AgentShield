@@ -34,6 +34,11 @@ EVENTS = {
 
 ROLES = {"viewer", "admin", "approver"}
 
+SUBJECTS = ROLES | {
+    "agent-viewer",
+    "agent-admin"
+}
+
 TOOLS = {
     "get_service_status",
     "list_services",
@@ -285,7 +290,7 @@ def audit_event(component, event, **fields):
         record["approval_id"] = approval_id
 
     allowed_values = {
-        "subject": ROLES,
+        "subject": SUBJECTS,
         "requester": ROLES,
         "action": ACTIONS,
 

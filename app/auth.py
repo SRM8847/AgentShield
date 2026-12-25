@@ -22,6 +22,19 @@ DEMO_SUBJECTS = {
     "viewer": "viewer",
     "admin": "admin",
     "approver": "approver",
+    "agent-viewer": "viewer",
+    "agent-admin": "admin",
+}
+
+
+AGENT_SUBJECTS = {
+    "agent-viewer",
+    "agent-admin"
+}
+
+APPROVAL_REQUESTERS = {
+    "admin": "admin",
+    "agent-admin": "admin"
 }
 
 

@@ -82,7 +82,7 @@ decision := {
     valid_requester
     input.subject.role == "admin"
     has_permission
-    input.subject.id == input.approval.requester
+    approval_requester_allowed
 }
 
 # Requesters may review their own requests.
@@ -96,6 +96,7 @@ decision := {
     valid_requester
     input.subject.role == "admin"
     has_permission
+    input.subject.id == "admin"
     input.subject.id == input.approval.requester
 }
 
@@ -109,6 +110,7 @@ decision := {
     approval_operation
     valid_requester
     input.subject.role == "approver"
+    input.subject.id == "approver"
     input.subject.id != input.approval.requester
 }
 
@@ -122,6 +124,7 @@ decision := {
     approval_operation
     valid_requester
     input.subject.role == "approver"
+    input.subject.id == "approver"
     input.subject.id != input.approval.requester
 }
 
@@ -138,5 +141,21 @@ decision := {
     valid_requester
     input.subject.role == "admin"
     has_permission
+    input.subject.id == "admin"
     input.subject.id == input.approval.requester
+}
+
+
+# Explicit local development delegation.
+# The agent can request an operation for the human
+# administrator but cannot become its human executor.
+
+approval_requester_allowed if {
+    input.subject.id == "admin"
+    input.approval.requester == "admin"
+}
+
+approval_requester_allowed if {
+    input.subject.id == "agent-admin"
+    input.approval.requester == "admin"
 }
