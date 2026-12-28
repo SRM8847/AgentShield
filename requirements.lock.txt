@@ -43,7 +43,7 @@ opentelemetry-api==1.46.2
 ormsgpack==1.13.1
 packaging==26.4
 phonenumbers==9.0.46
-preshed==3.0.13
+preshed==3.0.16
 presidio_analyzer==2.2.366
 presidio_anonymizer==2.2.366
 prometheus_client==0.27.0
